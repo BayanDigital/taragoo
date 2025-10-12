@@ -131,7 +131,7 @@ class AppDrawer extends StatelessWidget {
                 ),
               ),
             ),
-            ProfileMenuItem(title: 'homes', icon: Images.home,
+            ProfileMenuItem(title: 'home', icon: Images.home,
               onTap: () => Get.to(() => const SetDestinationScreenn()),
             ),
             ProfileMenuItem(
@@ -142,7 +142,7 @@ class AppDrawer extends StatelessWidget {
               onTap: () => Get.to(() => const EditProfileScreen()),
             ),
 
-            ProfileMenuItem(title: 'saveAddress', icon: Images.locationIcon,
+            ProfileMenuItem(title: 'my_address', icon: Images.locationIcon,
               onTap: () => Get.to(() => const MyAddressScreen()),
             ),
 
