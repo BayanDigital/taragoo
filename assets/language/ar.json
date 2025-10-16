@@ -2,10 +2,16 @@
   "no_category_found": "لم يتم العثور على فئة",
   "categories": "فئات",
   "connection_to_api_server_failed": "فشل اتصال خادم API بسبب اتصال الإنترنت",
-  "on_boarding_1_title": "يبحث",
-  "on_boarding_2_title": "يختار",
-  "on_boarding_3_title": "وصلت سيارتك",
-  "on_boarding_4_title": "استمتع ب",
+  "on_boarding_1_title": "احجز رحلتك بسهولة",
+  "on_boarding_1_subtitle": "حدد وجهتك واحجز السيارة الأقرب إليك في ثوانٍ.",
+  "saveAddress":"حفظ العنوان ",
+  "save_change": "حفظ التغييرات ",
+
+  "on_boarding_2_title": "اختر راحتك",
+  "on_boarding_2_subtitle": "اختر نوع السيارة والسعر اللي يناسبك بكل مرونة.",
+
+  "on_boarding_3_title": "تابع السائق لحظة بلحظة",
+  "on_boarding_3_subtitle": "شاهد مكان السائق على الخريطة واعرف وقت الوصول بدقة.",
   "yes": "نعم",
   "no": "لا",
   "connected": "متصل",
@@ -764,5 +770,6 @@
   "Specify your location, choose your destination, and our driver will be on his way to you immediately – easily and quickly.": "حدد موقعك، اختر وجهتك، وسائقنا في طريقه إليك فورًا – بكل سهولة وسرعة",
   "Your car is now ready for your trip.": " سيارتك الآن جاهزة لاستعدادك للرحلة",
   "Track your drivers arrival in real-time, and get ready to set off in complete comfort and safety.": "تتبّع وصول السائق لحظة بلحظة، واستعد للانطلاق براحة وأمان تامّين",
-  "Start now": "ابدء الان"
+  "Start now": "ابدء الان",
+  "already_have_an_account?": "لديك حساب ب الفعل"
 }

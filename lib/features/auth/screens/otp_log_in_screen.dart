@@ -29,7 +29,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
   void initState() {
     super.initState();
 
-    Get.find<AuthController>().countryDialCode = CountryCode.fromCountryCode(Get.find<ConfigController>().config!.countryCode!).dialCode!;
+    Get.find<AuthController>().countryDialCode = '+966';
   }
 
   @override

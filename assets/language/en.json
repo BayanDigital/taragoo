@@ -5,16 +5,14 @@
   "on_boarding_3_title": "Deliver anything to anywhere",
   "yes": "Yes",
   "no": "No",
-  "homes": "home",
+  "home": "home",
 
   "no_connection": "No Internet Connection",
   "on_boarding_1_subtitle": "Faster, safer, and always on time.",
   "on_boarding_2_subtitle": "Book a car anytime, to any destination with confidence and safety.",
   "on_boarding_3_subtitle": "From small parcels to large shipments, we’ve got you covered.",
-
 "connected": "Connected",
   "back_press_again_to_exit": "Back press again to exit",
-  "home": "Home",
   "Status:": "Status:",
 
   "rides": "Rides",
