@@ -51,7 +51,7 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
             padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
             child: Text('current_fare'.tr,style: textSemiBold.copyWith(
               fontSize: Dimensions.fontSizeDefault,
-              color: Colors.white,
+              color: Theme.of(context).primaryColor,
             )),
           ),
           const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -66,13 +66,13 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
               },
               child: Container(width: Get.width * 0.15, height: Get.height * 0.04,
                 decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
+                    color: Theme.of(context).primaryColor,
                     borderRadius: BorderRadius.circular(Dimensions.paddingSizeThree),
-                    border: Border.all(color: Colors.white)
+                    border: Border.all(color: Theme.of(context).primaryColor)
                 ),
                 child: Center(
                   child: Text(
-                    '-', style: textRegular.copyWith(color: Theme.of(context).primaryColor,fontSize: 20),
+                    '-', style: textRegular.copyWith(color: Theme.of(context).cardColor,fontSize: 20),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -86,14 +86,14 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
               ),
               child: IntrinsicWidth(child: TextFormField(
                 textAlign: TextAlign.center,
-                style: textRobotoRegular.copyWith(color: Colors.white),
+                style: textRobotoRegular.copyWith(color: Theme.of(context).primaryColor),
                 onTap: () => parcelController.focusOnBottomSheet(widget.expandableKey),
                 controller: riseFareController,
                 textInputAction: TextInputAction.done,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                     hintText: 'enter_amount'.tr,
-                    hintStyle: textRegular.copyWith(color: Theme.of(context).hintColor.withValues(alpha:.5)),
+                    hintStyle: textRegular.copyWith(color: Theme.of(context).primaryColor),
                     border: InputBorder.none
                 ),
                 onChanged: (String amount){
@@ -113,13 +113,13 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
               },
               child: Container(width: Get.width * 0.15, height: Get.height * 0.04,
                 decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Theme.of(context).primaryColor,
                     borderRadius: BorderRadius.circular(Dimensions.paddingSizeThree),
-                    border: Border.all(color: Colors.white)
+                    border: Border.all(color:Theme.of(context).primaryColor)
                 ),
                 child: Center(
                   child: Text(
-                    '+', style: textRegular.copyWith(color: Theme.of(context).primaryColor,fontSize: 20),
+                    '+', style: textRegular.copyWith(color: Theme.of(context).cardColor,fontSize: 20),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -132,8 +132,9 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
           Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
           ButtonWidget(
               buttonText: 'rise_fare'.tr,
-              textColor: Theme.of(context).primaryColor,
-              backgroundColor: Colors.white,
+              textColor: Theme.of(context).cardColor,
+              borderColor: Theme.of(context).primaryColor,
+              backgroundColor: Theme.of(context).primaryColor,
               radius: Dimensions.paddingSizeSmall,
               onPressed: () {
             String newFare = riseFareController.text.trim().replaceAll(Get.find<ConfigController>().config?.currencySymbol ?? '\$', '').replaceAll(' ', '').replaceAll(',', '');

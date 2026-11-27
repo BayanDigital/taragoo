@@ -23,7 +23,7 @@ class _BodyWidgetState extends State<BodyWidget> {
           borderRadius: const BorderRadius.only(
            // topRight: Radius.circular(25), topLeft: Radius.circular(25),
         ),
-          color: Theme.of(context).cardColor,
+          color: Theme.of(context).scaffoldBackgroundColor,
         ),
         child: ClipRRect(
             child: widget.body,

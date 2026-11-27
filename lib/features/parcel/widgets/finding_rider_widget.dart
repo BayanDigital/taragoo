@@ -43,29 +43,30 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
           child: isSearching ?
           Column(children: [
             TollTipWidget(
-              title: rideController.selectedCategory == RideType.parcel ?
-              'deliveryman' : 'rider_finding',
+              title: widget.fromPage == FindingRide.parcel
+                  ? 'deliveryman'
+                  : 'rider_finding',
             ),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               SizedBox(width: MediaQuery.of(context).size.width *0.27,
                   child: LinearProgressIndicator(
-                    backgroundColor: Colors.white,
+                    backgroundColor:  Theme.of(context).primaryColor,
                     color:Theme.of(context).hintColor.withValues(alpha: .3),value: rideController.firstCount,
                   ),
               ),
 
               SizedBox(width: MediaQuery.of(context).size.width *0.27,
                   child: LinearProgressIndicator(
-                    backgroundColor: Colors.white,
+                    backgroundColor:  Theme.of(context).primaryColor,
                     color: Theme.of(context).hintColor.withValues(alpha: .3),value: rideController.secondCount,
                   ),
               ),
 
               SizedBox(width: MediaQuery.of(context).size.width *0.27,
                   child: LinearProgressIndicator(
-                    backgroundColor: Colors.white,
+                    backgroundColor:  Theme.of(context).primaryColor,
                     color: Theme.of(context).hintColor.withValues(alpha: .3),value: rideController.thirdCount,
                   ),
               ),
@@ -76,7 +77,7 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                   vertical: Dimensions.paddingSizeDefault
               ),
               child: Image.asset(
-                rideController.stateCount  == 3 ? Images.newBidFareIcon : Images.findRiderIcon, width: 70,color: Colors.white,
+                rideController.stateCount  == 3 ? Images.newBidFareIcon : Images.findRiderIcon, width: 70,color:  Theme.of(context).primaryColor,
               ),
             ),
 
@@ -90,13 +91,13 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                 rideController.stateCount == 2 ?
                 'looks_like_riders_around_you_are_busy_now'.tr :
                 'looks_like_riders_around_you_are_not_interested'.tr,
-              style: textMedium.copyWith(fontSize: Dimensions.fontSizeDefault,color: Colors.white),
+              style: textMedium.copyWith(fontSize: Dimensions.fontSizeDefault,color:  Theme.of(context).primaryColor),
               textAlign: TextAlign.center,
             ),
 
             (rideController.stateCount  == 2 || widget.fromPage == FindingRide.parcel) ?
             Text('please_hold_on_a_little_more'.tr,
-              style: textMedium.copyWith(fontSize: Dimensions.fontSizeDefault,color: Colors.white),
+              style: textMedium.copyWith(fontSize: Dimensions.fontSizeDefault,color:  Theme.of(context).primaryColor),
             ):
             const SizedBox(),
 
@@ -117,7 +118,7 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                   },
                   backgroundColor: Colors.grey.withValues(alpha:0.25),
                   radius: 10,
-                  textColor: Colors.white ,
+                  textColor:  Theme.of(context).primaryColor ,
                 ),
               ),
 
@@ -128,9 +129,9 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                   bottom: Dimensions.paddingSizeDefault,
                 ),
                 child: ButtonWidget(
-                  backgroundColor:Colors.white,
+                  backgroundColor: Theme.of(context).primaryColor,
                   buttonText: 'rise_fare'.tr,
-                  textColor: Theme.of(context).primaryColor,
+                  textColor: Theme.of(context).cardColor,
                   onPressed: (){
                    // widget.expandableKey.currentState?.contract();
                     rideController.updateRideCurrentState(RideState.riseFare);
@@ -151,7 +152,7 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                   setState(() {});
                 },
                 label: Text(
-                  'cancel_searching'.tr,style: TextStyle(color: Colors.white),
+                  'cancel_searching'.tr,style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 dismissThresholds: 0.5, dismissible: false, shimmer: false,
                 width: 1170, height: 40, buttonSize: 40, radius: 20,
@@ -177,14 +178,14 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
           Column(children: [
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-              child: Image.asset(Images.cancelRideIcon, width: 70,color: Colors.white,),
+              child: Image.asset(Images.cancelRideIcon, width: 70,color:  Theme.of(context).primaryColor,),
             ),
 
-            Text('are_you_sure'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge,color: Colors.white)),
+            Text('are_you_sure'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge,color: Theme.of(context).primaryColor)),
 
             Text('you_want_to_cancel_searching'.tr, style: textMedium.copyWith(
               fontSize: Dimensions.fontSizeDefault,
-              color: Colors.white,
+              color: Theme.of(context).primaryColor,
             )),
 
             rideController.isLoading ?
@@ -199,8 +200,8 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                   horizontal:Dimensions.paddingSizeExtraOverLarge,
                 ),
                 child: ButtonWidget(
-                  backgroundColor: Colors.white,
-                  textColor: Theme.of(context).primaryColor,
+                  backgroundColor: Theme.of(context).primaryColor,
+                  textColor: Theme.of(context).cardColor,
                   buttonText: 'keep_searching'.tr,
                   onPressed: (){
                     widget.expandableKey.currentState?.contract();
@@ -221,8 +222,8 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                   bottom: Dimensions.paddingSizeDefault,
                 ),
                 child: ButtonWidget(
-                  backgroundColor: Colors.white,
-                  textColor: Theme.of(context).primaryColor,
+                  backgroundColor:  Theme.of(context).primaryColor,
+                  textColor: Theme.of(context).cardColor,
                   buttonText: 'cancel_searching'.tr,
                   onPressed: (){
                     widget.expandableKey.currentState?.contract();

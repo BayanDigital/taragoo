@@ -121,7 +121,7 @@ class _OtpSentBottomSheetState extends State<OtpSentBottomSheet> {
             Expanded(child: ButtonWidget(buttonText: 'submit'.tr,
                 showBorder: true,
                 transparent: true,
-                textColor: Get.isDarkMode ? Colors.white : Colors.black,
+                textColor: Get.isDarkMode ?Theme.of(context).primaryColor : Colors.black,
                 borderColor: Theme.of(context).hintColor,
                 radius: Dimensions.paddingSizeSmall,
                 onPressed: (){

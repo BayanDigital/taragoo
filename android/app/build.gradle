@@ -31,9 +31,11 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "com.bayain.LikeUser"
+    namespace "com.bayain.Taraago"
     compileSdk 36
-    ndkVersion = "27.0.12077973"
+
+        ndkVersion = "28.2.13676358"
+
     compileOptions {
         coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -48,7 +50,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.bayain.LikeUser"
+        applicationId "com.bayain.Taraago"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()

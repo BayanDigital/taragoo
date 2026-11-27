@@ -63,6 +63,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '390796750653',
     projectId: 'like-422e4',
     storageBucket: 'like-422e4.firebasestorage.app',
-    iosBundleId: 'com.bayain.LikeUser',
+    iosBundleId: 'com.bayain.Taraago',
   );
 }

@@ -36,7 +36,7 @@ class _ParcelDetailInputViewState extends State<ParcelDetailInputView> with Sing
                   TextFieldTitle(title: 'parcel_weight'.tr, textOpacity: 0.8),
 
                   CustomTextField(
-                    prefixIcon: Images.editProfilePhone,
+                    prefixIcon: Icons.edit,
                     borderRadius: 50,
                     showBorder: true,
                     hintText: '${'parcel_weight_hint'.tr} ${Get.find<ConfigController>().config?.parcelWeightUnit}',

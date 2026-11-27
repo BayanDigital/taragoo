@@ -1,3 +1,4 @@
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -18,7 +19,13 @@ class PickMapScreen extends StatefulWidget {
   final LocationType type;
   final Address? address;
   final Function(Position position, String address)? onLocationPicked;
-  const PickMapScreen({super.key, this.onLocationPicked, required this.type,this.address});
+
+  const PickMapScreen({
+    super.key,
+    this.onLocationPicked,
+    required this.type,
+    this.address,
+  });
 
   @override
   State<PickMapScreen> createState() => _PickMapScreenState();
@@ -29,12 +36,6 @@ class _PickMapScreenState extends State<PickMapScreen> {
   CameraPosition? _cameraPosition;
 
   @override
-  void initState() {
-    super.initState();
-
-  }
-
-  @override
   void dispose() {
     _mapController?.dispose();
     super.dispose();
@@ -43,134 +44,247 @@ class _PickMapScreenState extends State<PickMapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: Center(
-        child: GetBuilder<LocationController>(builder: (locationController) {
-          return Stack(children: [
-            GoogleMap(
-              initialCameraPosition: CameraPosition(
-                target: widget.address != null ?
-                LatLng(widget.address?.latitude ?? 0, widget.address?.longitude ?? 0) :
-                widget.onLocationPicked != null ?
-                LatLng(locationController.position.latitude, locationController.position.longitude) :
-                locationController.initialPosition, zoom: 16,
-              ),
-              minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
-              onMapCreated: (GoogleMapController mapController) {
-                Future.delayed(const Duration(milliseconds: 1000)).then((value) {
-                  _mapController = mapController;
-                    Get.find<LocationController>().updatePosition(
-                      _cameraPosition?.target ?? (widget.address != null ?
-                      LatLng(widget.address?.latitude ?? 0, widget.address?.longitude ?? 0) :
-                      locationController.initialPosition),
-                      false, widget.type,
-                    );
-                });
-              },
-              zoomControlsEnabled: false,
-              onCameraMove: (CameraPosition cameraPosition) {
-                _cameraPosition = cameraPosition;
-              },
-              onCameraMoveStarted: () {
-                locationController.disableButton();
-              },
-              onCameraIdle: () {
-                try{
-                  Get.find<LocationController>().updatePosition(_cameraPosition?.target, false, widget.type);
-                }catch(e){
-                  if (kDebugMode) {
-                    print(e);
-                  }
-                }
-              },
-              style: Get.isDarkMode ?
-              Get.find<ThemeController>().darkMap :
-              Get.find<ThemeController>().lightMap,
-            ),
-
-            Center(
-              child: !locationController.loading ?
-              Image.asset(Images.mapLocationIcon, height: 120, width: 120) :
-              SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0),
-            ),
-
-            Positioned(
-              top: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeSmall,
-              right: Dimensions.paddingSizeSmall,
-              child: InkWell(
-                onTap: () => Get.dialog(LocationSearchDialog(mapController: _mapController!, type: widget.type)),
-                child: Container(
-                  height: 50,
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  ),
-                  child: Row(children: [
-                    Icon(
-                      Icons.location_on,
-                      size: 25, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:.6),
+      body: SafeArea(
+        child: Center(
+          child: GetBuilder<LocationController>(
+            builder: (locationController) {
+              return Stack(
+                children: [
+                  GoogleMap(
+                    initialCameraPosition: CameraPosition(
+                      target: widget.address != null
+                          ? LatLng(
+                        widget.address?.latitude ?? 0,
+                        widget.address?.longitude ?? 0,
+                      )
+                          : widget.onLocationPicked != null
+                          ? LatLng(
+                        locationController.position.latitude,
+                        locationController.position.longitude,
+                      )
+                          : locationController.initialPosition,
+                      zoom: 16,
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                    minMaxZoomPreference:
+                    const MinMaxZoomPreference(0, 16),
+                    onMapCreated: (GoogleMapController mapController) {
+                      _mapController = mapController;
 
-                    Expanded(
-                      child: Text(
-                        locationController.pickAddress,
-                        style: textRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                      Future.delayed(
+                        const Duration(milliseconds: 1000),
+                      ).then((value) {
+                        if (!mounted) return;
+
+                        final target = _cameraPosition?.target ??
+                            (widget.address != null
+                                ? LatLng(
+                              widget.address?.latitude ?? 0,
+                              widget.address?.longitude ?? 0,
+                            )
+                                : locationController.initialPosition);
+
+                        locationController.updatePosition(
+                          target,
+                          false,
+                          widget.type,
+                        );
+                      });
+                    },
+                    zoomControlsEnabled: false,
+                    onCameraMove: (CameraPosition cameraPosition) {
+                      _cameraPosition = cameraPosition;
+                    },
+                    onCameraMoveStarted: () {
+                      locationController.disableButton();
+                    },
+                    onCameraIdle: () {
+                      if (_cameraPosition != null) {
+                        locationController.updatePosition(
+                          _cameraPosition!.target,
+                          false,
+                          widget.type,
+                        );
+                      }
+                    },
+                    style: Get.isDarkMode
+                        ? Get.find<ThemeController>().darkMap
+                        : Get.find<ThemeController>().lightMap,
+                  ),
+
+                  Center(
+                    child: !locationController.loading
+                        ? Image.asset(
+                      Images.mapLocationIcon,
+                      height: 120,
+                      width: 120,
+                    )
+                        : SpinKitCircle(
+                      color: Theme.of(context).primaryColor,
+                      size: 40,
+                    ),
+                  ),
+
+                  Positioned(
+                    top: Dimensions.paddingSizeLarge,
+                    left: Dimensions.paddingSizeSmall,
+                    right: Dimensions.paddingSizeSmall,
+                    child: InkWell(
+                      onTap: () {
+                        if (_mapController == null) return;
+
+                        Get.dialog(
+                          LocationSearchDialog(
+                            mapController: _mapController!,
+                            type: widget.type,
+                          ),
+                        );
+                      },
+                      child: Container(
+                        height: 50,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Dimensions.paddingSizeSmall,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(
+                            Dimensions.radiusSmall,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.location_on,
+                              size: 25,
+                              color: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge!
+                                  .color!
+                                  .withValues(alpha: .6),
+                            ),
+                            const SizedBox(
+                              width: Dimensions.paddingSizeExtraSmall,
+                            ),
+                            Expanded(
+                              child: Text(
+                                locationController.pickAddress,
+                                style: textRegular.copyWith(
+                                  fontSize: Dimensions.fontSizeLarge,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(
+                              width: Dimensions.paddingSizeSmall,
+                            ),
+                            Icon(
+                              Icons.search,
+                              size: 25,
+                              color: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge!
+                                  .color,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                  ),
 
-                    Icon(Icons.search, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
-                  ]),
-                ),
-              ),
-            ),
+                  Positioned(
+                    bottom: 80,
+                    right: Dimensions.paddingSizeSmall,
+                    child: FloatingActionButton(
+                      hoverColor: Colors.transparent,
+                      mini: true,
+                      backgroundColor:
+                      Theme.of(context).colorScheme.primary,
+                      onPressed: () async {
+                        final latLng =
+                        await locationController.getCurrentPosition(
+                          mapController: _mapController,
+                        );
 
-            Positioned(
-              bottom: 80, right: Dimensions.paddingSizeSmall,
-              child: FloatingActionButton(
-                hoverColor: Colors.transparent,
-                mini: true, backgroundColor:Theme.of(context).colorScheme.primary,
-                onPressed: () => Get.find<LocationController>().getCurrentPosition(mapController: _mapController),
-                child: Icon(Icons.my_location, color: Colors.white.withValues(alpha:0.9)),
-              ),
-            ),
+                        if (latLng != null && mounted) {
+                          locationController.updatePosition(
+                            latLng,
+                            false,
+                            widget.type,
+                          );
+                        }
+                      },
+                      child: Icon(
+                        Icons.my_location,
+                        color: Colors.white.withValues(alpha: 0.9),
+                      ),
+                    ),
+                  ),
 
-            Positioned(
-              bottom: 30.0, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
-              child: locationController.picking ?
-              Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
-              ButtonWidget(
-                fontSize: Dimensions.fontSizeDefault,
-                buttonText: locationController.inZone ?
-                'pick_location'.tr :
-                'service_not_available_in_this_area'.tr,
-                onPressed: (locationController.buttonDisabled || locationController.loading) ? null : () {
-                  if(locationController.pickPosition.latitude != 0 && locationController.pickAddress.isNotEmpty) {
-                    if(widget.onLocationPicked != null) {
-                      widget.onLocationPicked!(locationController.pickPosition, locationController.pickAddress);
-                    }
-                    Address address = Address(
-                      latitude: locationController.pickPosition.latitude,
-                      longitude: locationController.pickPosition.longitude,
-                      addressLabel: 'others',
-                      address: locationController.pickAddress,
-                      zoneId: locationController.zoneID,
-                    );
-                    locationController.saveAddressAndNavigate(address, widget.type);
+                  Positioned(
+                    bottom: 30,
+                    left: Dimensions.paddingSizeSmall,
+                    right: Dimensions.paddingSizeSmall,
+                    child: locationController.picking
+                        ? Center(
+                      child: SpinKitCircle(
+                        color: Theme.of(context).primaryColor,
+                        size: 40,
+                      ),
+                    )
+                        : ButtonWidget(
+                      fontSize: Dimensions.fontSizeDefault,
+                      buttonText: locationController.inZone
+                          ? 'pick_location'.tr
+                          : 'service_not_available_in_this_area'.tr,
+                      onPressed:
+                      (locationController.buttonDisabled ||
+                          locationController.loading)
+                          ? null
+                          : () async {
+                        if (locationController
+                            .pickPosition.latitude !=
+                            0 &&
+                            locationController
+                                .pickAddress.isNotEmpty) {
+                          if (widget.onLocationPicked !=
+                              null) {
+                            widget.onLocationPicked!(
+                              locationController.pickPosition,
+                              locationController.pickAddress,
+                            );
+                          }
 
-                  }else {
-                    showCustomSnackBar('pick_an_address'.tr);
+                          final Address address = Address(
+                            latitude: locationController
+                                .pickPosition.latitude,
+                            longitude: locationController
+                                .pickPosition.longitude,
+                            addressLabel: 'others',
+                            address: locationController
+                                .pickAddress,
+                            zoneId:
+                            locationController.zoneID,
+                          );
 
-                  }
-                },
-              ),
-            ),
-
-          ]);
-        }),
-      )),
+                          await locationController
+                              .saveAddressAndNavigate(
+                            address,
+                            widget.type,
+                          );
+                        } else {
+                          showCustomSnackBar(
+                            'pick_an_address'.tr,
+                          );
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
     );
   }
 }

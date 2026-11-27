@@ -1,74 +1,125 @@
+
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+
 import 'package:ride_sharing_user_app/features/splash/domain/models/config_model.dart';
 import 'package:ride_sharing_user_app/data/api_checker.dart';
 import 'package:ride_sharing_user_app/features/splash/domain/services/config_service_interface.dart';
 
 class ConfigController extends GetxController implements GetxService {
-  final ConfigServiceInterface configServiceInterface;
-  ConfigController({required this.configServiceInterface});
 
-  ConfigModel? _config;
+final ConfigServiceInterface configServiceInterface;
 
-  ConfigModel? get config => _config;
+ConfigController({
+required this.configServiceInterface,
+});
 
-  bool isShowToolTips = true;
-  bool loading = false;
+ConfigModel? _config;
 
-  Future<bool> getConfigData({bool reload= false}) async {
-    bool isSuccess = false;
-    loading = true;
-    if(loading){
-      update();
-    }
-    Response response = await configServiceInterface.getConfigData();
-    if(response.statusCode == 200) {
-      loading = false;
-      isSuccess = true;
-      _config = ConfigModel.fromJson(response.body);
-    }else {loading = false;
-      ApiChecker.checkApi(response);
-    }
-    update();
-    return isSuccess;
+ConfigModel? get config => _config;
 
-  }
+bool isShowToolTips = true;
 
-  Future<bool> initSharedData() {
-    return configServiceInterface.initSharedData();
-  }
+bool loading = false;
 
-  Future<bool> removeSharedData() {
-    return configServiceInterface.removeSharedData();
-  }
+// Get Configuration Data
+Future<bool> getConfigData({bool reload = false}) async {
 
-  bool showIntro() {
-    return configServiceInterface.showIntro()!;
+loading = true;
+update();
 
-  }
-  void disableIntro() {
-    configServiceInterface.disableIntro();
-  }
+try {
 
+debugPrint('========== CONFIG REQUEST ==========');
 
-  String? _pusherConnectionStatus;
-  String? get pusherConnectionStatus => _pusherConnectionStatus;
+Response response =
+await configServiceInterface.getConfigData();
 
-  void setPusherStatus(String? connection){
-    _pusherConnectionStatus = connection;
-  }
+debugPrint('CONFIG STATUS CODE: ${response.statusCode}');
+debugPrint('CONFIG RESPONSE BODY: ${response.body}');
 
-  bool haveOngoingRides() {
-    return configServiceInterface.haveOngoingRides();
-  }
+if (response.statusCode == 200 && response.body != null) {
 
-  void saveOngoingRides(bool value) {
-    return configServiceInterface.saveOngoingRides(value);
-  }
+_config = ConfigModel.fromJson(response.body);
 
-  void hideToolTips(){
-    isShowToolTips = false;
-  }
+loading = false;
 
+debugPrint('CONFIG: Model Loaded Successfully');
+
+update();
+
+return true;
+
+} else {
+
+loading = false;
+
+debugPrint('CONFIG ERROR: API Request Failed');
+
+ApiChecker.checkApi(response);
+
+update();
+
+return false;
+}
+
+} catch (e, stackTrace) {
+
+loading = false;
+
+debugPrint('CONFIG EXCEPTION: $e');
+debugPrint('CONFIG STACKTRACE: $stackTrace');
+
+update();
+
+return false;
+}
+}
+
+// Initialize Shared Data
+Future<bool> initSharedData() {
+return configServiceInterface.initSharedData();
+}
+
+// Remove Shared Data
+Future<bool> removeSharedData() {
+return configServiceInterface.removeSharedData();
+}
+
+// Show Intro
+bool showIntro() {
+return configServiceInterface.showIntro() ?? true;
+}
+
+// Disable Intro
+void disableIntro() {
+configServiceInterface.disableIntro();
+}
+
+// Pusher Connection Status
+String? _pusherConnectionStatus;
+
+String? get pusherConnectionStatus => _pusherConnectionStatus;
+
+void setPusherStatus(String? connection) {
+_pusherConnectionStatus = connection;
+}
+
+// Check Ongoing Rides
+bool haveOngoingRides() {
+return configServiceInterface.haveOngoingRides();
+}
+
+// Save Ongoing Rides
+void saveOngoingRides(bool value) {
+configServiceInterface.saveOngoingRides(value);
+}
+
+// Hide Tool Tips
+void hideToolTips() {
+isShowToolTips = false;
+update();
+}
 }

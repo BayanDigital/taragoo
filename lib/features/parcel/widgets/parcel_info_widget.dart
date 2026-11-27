@@ -88,7 +88,7 @@ class _ParcelInfoWidgetState extends State<ParcelInfoWidget> {
 
         TextFieldTitle(title: 'name'.tr, textOpacity: 0.8),
         CustomTextField(
-          prefixIcon: Images.editProfilePhone,
+          prefixIcon: Icons.edit_outlined,
           borderRadius: 10,
           showBorder: false,
           prefix: false,
@@ -110,7 +110,7 @@ class _ParcelInfoWidgetState extends State<ParcelInfoWidget> {
           )),
           child: CustomTextField(
             prefix: false,
-            suffixIcon: Images.location,
+            suffixIcon: Icons.pin_drop_outlined,
             borderRadius: 10,
             isEnabled: false,
             showBorder: false,

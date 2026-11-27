@@ -50,181 +50,165 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(child: Scaffold(
-      body: GetBuilder<AuthController>(builder: (authController) {
+      body: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFFFFFFFF),
+                Color(0xFFFFFFFF),
+                Color(0xFFECE9FF),
+              ],
+            ),
+          ),
+        child: GetBuilder<AuthController>(builder: (authController) {
         return Center(child: SingleChildScrollView(child: Padding(
-          padding: const EdgeInsets.only(top:Dimensions.topSpace,left: Dimensions.paddingSizeLarge,right: Dimensions.paddingSizeLarge),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Column(children: [
-
-
-              Center(
-                child: Text('${'welcome_to'.tr} ',textAlign: TextAlign.center,
-                  style: textBold.copyWith(color: Theme.of(context).primaryColor,fontSize: Dimensions.fontSizeOverLarge,fontWeight: FontWeight.w800),
-                ),
+          padding: const EdgeInsets.only(left: Dimensions.paddingSize,right: Dimensions.paddingSize,bottom: 100),
+          child: Column(
+            children: [
+              Image.asset(
+                Images.logo,
+                width: 160,
               ),
-            ]),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            Center(
-              child: Text(
-                'log_in_message'.tr,textAlign: TextAlign.center,
-                style: textMedium.copyWith(color: Theme.of(context).hintColor,fontSize: Dimensions.fontSizeLarge),
-                maxLines: 2,
-              ),
-            ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            CustomTextField(
-              isCodePicker: true,
-              hintText: 'phone'.tr,
-              inputType: TextInputType.phone,
-              borderRadius: 10,
-              countryDialCode:   authController.countryDialCode,
-              prefixHeight: 70,
-              controller: phoneController,
-              focusNode: phoneNode,
-              nextFocus: passwordNode,
-              inputAction: TextInputAction.next,
-              onCountryChanged: (CountryCode countryCode) {
-                authController.countryDialCode = countryCode.dialCode!;
-                authController.setCountryCode(countryCode.dialCode!);
-                FocusScope.of(context).requestFocus(phoneNode);
-              },
-              autoFocus: phoneController.text.isEmpty,
-            ),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            CustomTextField(
-
-              borderRadius: 10,
-              hintText: 'enter_password'.tr,
-              inputType: TextInputType.text,
-              prefixIcon: Images.lock,
-              prefixHeight: 70,
-              inputAction: TextInputAction.done,
-              isPassword: true,
-              controller: passwordController,
-              focusNode: passwordNode,
-            ),
-
-            Row(children: [
-              Padding(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                child: InkWell(
-                  onTap: () => authController.toggleRememberMe(),
-                  child: Row(children: [
-                    SizedBox(width: 20.0, child: Checkbox(
-                      checkColor: Theme.of(context).primaryColor,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-                      activeColor: Theme.of(context).primaryColor.withValues(alpha:.125),
-                      value: authController.isActiveRememberMe,
-                      onChanged: (bool? isChecked) => authController.toggleRememberMe(),
-                    )),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                    Text(
-                      'remember'.tr,
-                      style: textRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                    ),
-                  ]),
-                ),
-              ),
-
-              const Spacer(),
-
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    Get.to(() => const ForgotPasswordScreen());
+                CustomTextField(
+                  isCodePicker: true,
+                  hintText: 'phone'.tr,
+                  inputType: TextInputType.phone,
+                  borderRadius: 28,
+                  countryDialCode:   authController.countryDialCode,
+                  prefixHeight: 70,
+                  controller: phoneController,
+                  focusNode: phoneNode,
+                  nextFocus: passwordNode,
+                  inputAction: TextInputAction.next,
+                  onCountryChanged: (CountryCode countryCode) {
+                    authController.countryDialCode = countryCode.dialCode!;
+                    authController.setCountryCode(countryCode.dialCode!);
+                    FocusScope.of(context).requestFocus(phoneNode);
                   },
-                  child: Text('forgot_password?'.tr, style: textRegular.copyWith(
-                    fontSize: Dimensions.fontSizeDefault, color: Color(0XFF9C9A9A),fontWeight: FontWeight.w900
-                  )),
+                  autoFocus: phoneController.text.isEmpty,
                 ),
-              ),
-            ]),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            authController.isLoading ?
-            Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
-            ButtonWidget(
-              buttonText: 'log_in'.tr,
-              radius: 10,
+                CustomTextField(
 
-              onPressed: () {
-                String phone = phoneController.text.trim();
-                String password = passwordController.text.trim();
+                  borderRadius: 28,
+                  hintText: 'enter_password'.tr,
+                  inputType: TextInputType.text,
+                  prefixHeight: 70,
+                  inputAction: TextInputAction.done,
+                  isPassword: true,
+                  controller: passwordController,
+                  focusNode: passwordNode,
+                ),
 
-                if(phone.isEmpty){
-                  showCustomSnackBar('phone_number_is_required'.tr);
-                  FocusScope.of(context).requestFocus(phoneNode);
-                }else if(!GetUtils.isPhoneNumber(authController.countryDialCode + phone)) {
-                  showCustomSnackBar('phone_number_is_not_valid'.tr);
-                  FocusScope.of(context).requestFocus(phoneNode);
-                }else if(password.isEmpty) {
-                  showCustomSnackBar('password_is_required'.tr);
-                  FocusScope.of(context).requestFocus(passwordNode);
-                }else if(password.length < 8) {
-                  showCustomSnackBar('minimum_password_length_is_8'.tr);
-                }else {
-                  authController.login(authController.countryDialCode, phone, password);
-                }
-              },
-            ),
+                Row(children: [
 
-            Row(children: [
-              const Expanded(child: Divider(thickness: .125)),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall,vertical: 8),
-                child: Text('or'.tr ,style: textRegular.copyWith(color: Theme.of(context).hintColor),),
-              ),
-              const Expanded(child: Divider(thickness: .125,)),
-            ]),
 
-            ButtonWidget(
-              showBorder: true,
-              borderWidth: 1,
-              transparent: true,
-              buttonText: 'otp_login'.tr,
-              onPressed: () => Get.to(() => const OtpLoginScreen(fromSignIn: true)),
-              radius: 10,
-            ),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            if(!(Get.find<ConfigController>().config?.externalSystem ?? false))...[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text('${'do_not_have_an_account'.tr} ',
-                    style: textMedium.copyWith(
-                      fontSize: Dimensions.fontSizeDefault,
-                      color: Theme.of(context).hintColor,
+
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () {
+                        Get.to(() => const ForgotPasswordScreen());
+                      },
+                      child: Text('forgot_password?'.tr, style: textRegular.copyWith(
+                        fontSize: Dimensions.fontSizeSmall, color: Colors.red,fontWeight: FontWeight.w300
+                      )),
                     ),
                   ),
+                ]),
 
-                  TextButton(
-                    onPressed: () {
-                      Get.to(() => const SignUpScreen());
-                    },
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: const Size(50,30),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                authController.isLoading ?
+                Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+                ButtonWidget(
+                  buttonText: 'log_in'.tr,
+                  radius: 28,
 
-                    ),
-                    child: Text('sign_up'.tr, style: textMedium.copyWith(
-                      decoration: TextDecoration.underline,
-                      color: Theme.of(context).primaryColor,
-                      fontSize: Dimensions.fontSizeDefault,
-                    )),
-                  )
+                  onPressed: () {
+                    String phone = phoneController.text.trim();
+                    String password = passwordController.text.trim();
+
+                    if(phone.isEmpty){
+                      showCustomSnackBar('phone_number_is_required'.tr);
+                      FocusScope.of(context).requestFocus(phoneNode);
+                    }else if(!GetUtils.isPhoneNumber(authController.countryDialCode + phone)) {
+                      showCustomSnackBar('phone_number_is_not_valid'.tr);
+                      FocusScope.of(context).requestFocus(phoneNode);
+                    }else if(password.isEmpty) {
+                      showCustomSnackBar('password_is_required'.tr);
+                      FocusScope.of(context).requestFocus(passwordNode);
+                    }else if(password.length < 8) {
+                      showCustomSnackBar('minimum_password_length_is_8'.tr);
+                    }else {
+                      authController.login(authController.countryDialCode, phone, password);
+                    }
+                  },
+                ),
+
+                Row(children: [
+                  const Expanded(child: Divider(thickness: .125)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall,vertical: 8),
+                    child: Text('or'.tr ,style: textRegular.copyWith(color: Theme.of(context).hintColor),),
+                  ),
+                  const Expanded(child: Divider(thickness: .125,)),
+                ]),
+
+                ButtonWidget(
+                  showBorder: true,
+                  borderWidth: 1,
+                  transparent: true,
+                  buttonText: 'otp_login'.tr,
+                  onPressed: () => Get.to(() => const OtpLoginScreen(fromSignIn: true)),
+                  radius: 28,
+                ),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                if(!(Get.find<ConfigController>().config?.externalSystem ?? false))...[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('${'do_not_have_an_account'.tr} ',
+                        style: textMedium.copyWith(
+                          fontSize: Dimensions.fontSizeDefault,
+                          color: Theme.of(context).hintColor,
+                        ),
+                      ),
+
+                      TextButton(
+                        onPressed: () {
+                          Get.to(() => const SignUpScreen());
+                        },
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(50,30),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+
+                        ),
+                        child: Text('sign_up'.tr, style: textMedium.copyWith(
+                          color: Theme.of(context).primaryColor,
+                          fontSize: Dimensions.fontSizeDefault,
+                        )),
+                      )
+                    ],
+                  ),
+                  SizedBox(height: MediaQuery.of(context).size.height*0.1),
                 ],
-              ),
-              SizedBox(height: MediaQuery.of(context).size.height*0.1),
-            ],
 
-          ]),
+              ]),
+            ],
+          ),
         )));
-      }),
+      }),),
       bottomNavigationBar: GetBuilder<AuthController>(builder: (authController){
         return ((Get.find<ConfigController>().config?.externalSystem ?? false) && authController.showNavigationBar) ?
         Container(
@@ -252,7 +236,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       children: [
                         TextSpan(
                             text: ' ${'click_here_to_sigh_up'.tr}',
-                            style: textRegular.copyWith(color: Theme.of(context).colorScheme.surfaceContainer,fontSize: Dimensions.fontSizeExtraSmall,decoration: TextDecoration.underline),
+                            style: textRegular.copyWith(color: Theme.of(context).colorScheme.surfaceContainer,fontSize: Dimensions.fontSizeExtraSmall,),
                             recognizer: TapGestureRecognizer()..onTap = () async{
                               navigateToMart('sixammart://open?country_code=&phone=signUp&password=}');
                             }
@@ -263,7 +247,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         ),
                         TextSpan(
                             text: 'download_mart'.tr,
-                            style: textRegular.copyWith(color: Theme.of(context).colorScheme.surfaceContainer,fontSize: Dimensions.fontSizeExtraSmall,decoration: TextDecoration.underline),
+                            style: textRegular.copyWith(color: Theme.of(context).colorScheme.surfaceContainer,fontSize: Dimensions.fontSizeExtraSmall,),
                             recognizer: TapGestureRecognizer()..onTap = () async{
                               if(GetPlatform.isAndroid && Get.find<ConfigController>().config?.martPlayStoreUrl != null){
                                 navigateToMart(Get.find<ConfigController>().config!.martPlayStoreUrl!);

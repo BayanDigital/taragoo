@@ -83,7 +83,7 @@ class NotificationCard extends StatelessWidget {
                       }else if(notification.action == 'parcel_refund_request_approved' || notification.action == 'parcel_refund_request_denied'){
                         Get.to(() =>  TripDetailsScreen(tripId: notification.rideRequestId ?? ''));
                       }else if(notification.action == 'refunded_as_coupon'){
-                        Get.to(() => MyOfferScreen(isCoupon: true));
+                        Get.to(() => MyOfferScreen());
                       }else{
                         Get.to(() => const WalletScreen());
                       }

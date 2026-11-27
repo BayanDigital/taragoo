@@ -44,16 +44,16 @@ class _RouteWidgetState extends State<RouteWidget> {
               child: Column(children:  [
                 SizedBox(
                   width: Dimensions.iconSizeMedium,
-                  child: Image.asset(Images.currentLocation, color:Colors.white),
+                  child: Image.asset(Images.currentLocation, color:Theme.of(context).primaryColor),
                 ),
 
                 SizedBox(height:65 , width: 10, child: CustomDivider(
-                  height: 2,dashWidth: 1, axis: Axis.vertical,color: Colors.white,
+                  height: 2,dashWidth: 1, axis: Axis.vertical,color: Theme.of(context).primaryColor,
                 )),
 
                 SizedBox(
                   width: Dimensions.iconSizeMedium,
-                  child: Image.asset(Images.activityDirection, color:  Colors.white),
+                  child: Image.asset(Images.activityDirection, color:Theme.of(context).primaryColor),
                 ),
               ]),
             ),
@@ -61,12 +61,12 @@ class _RouteWidgetState extends State<RouteWidget> {
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(height: 40 , child: Text(
                 widget.fromAddress,
-                style: textRegular.copyWith(color:Colors.white),
+                style: textRegular.copyWith(color:Theme.of(context).primaryColor),
                 overflow: TextOverflow.ellipsis,maxLines: 2,
               )),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text('to'.tr,style: textRegular.copyWith( color:Colors.white)),
+              Text('to'.tr,style: textRegular.copyWith( color:Theme.of(context).primaryColor)),
 
               SizedBox(height: widget.extraOneAddress.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
 
@@ -90,7 +90,7 @@ class _RouteWidgetState extends State<RouteWidget> {
                 padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
                 child: SizedBox(height:20 , width: 10, child: CustomDivider(
                   height: 2,dashWidth: 1,axis: Axis.vertical,
-                  color: Get.isDarkMode ? Colors.white : Colors.black,
+                  color: Get.isDarkMode ? Theme.of(context).primaryColor : Colors.black,
                 )),
               ) :
               const SizedBox(),
@@ -100,7 +100,7 @@ class _RouteWidgetState extends State<RouteWidget> {
                 padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                 child: Text(
                   widget.extraTwoAddress,
-                  style: textRegular.copyWith( color: Colors.white,
+                  style: textRegular.copyWith( color:Theme.of(context).primaryColor,
                       fontSize: 14,
                       fontWeight: FontWeight.w900),
                   overflow: TextOverflow.ellipsis,
@@ -111,22 +111,22 @@ class _RouteWidgetState extends State<RouteWidget> {
 
               Text(
                   widget.toAddress,overflow: TextOverflow.ellipsis,maxLines: 2,
-                style: textRegular.copyWith(color:Colors.white),
+                style: textRegular.copyWith(color:Theme.of(context).primaryColor),
               ),
 
               if(widget.entrance.isNotEmpty)
-                Divider(color: Colors.white),
+                Divider(color: Theme.of(context).primaryColor),
 
               if(widget.entrance.isNotEmpty)
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  SizedBox(height: 25, child: Image.asset(Images.curvedArrow, color:Colors.white)),
+                  SizedBox(height: 25, child: Image.asset(Images.curvedArrow,color:Theme.of(context).primaryColor)),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Container(
                     transform: Matrix4.translationValues(0, 10, 0),
                     child: Text(widget.entrance, style: textRegular.copyWith(
                         fontSize: Dimensions.fontSizeDefault,
-                        color: Colors.white
+                        color: Theme.of(context).primaryColor
                     )),
                   ),
                 ]),
@@ -142,12 +142,12 @@ class _RouteWidgetState extends State<RouteWidget> {
                   Row(children: [
                     SizedBox(
                       width: Dimensions.iconSizeMedium,
-                      child: Image.asset(Images.distanceCalculated, color: Colors.white),
+                      child: Image.asset(Images.distanceCalculated, color: Theme.of(context).primaryColor),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
                     Text("total_distance".tr, style: textRegular.copyWith(
-                        color: Colors.white,
+                        color:Theme.of(context).primaryColor,
                     )),
                   ]),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -156,7 +156,7 @@ class _RouteWidgetState extends State<RouteWidget> {
                     widget.totalDistance.contains('km') ?
                     widget.totalDistance :
                     '${double.parse(widget.totalDistance).toStringAsFixed(2)} km',
-                    style: textRegular.copyWith(color:Colors.white),
+                    style: textRegular.copyWith(color:Theme.of(context).primaryColor),
                   ),
                 ]),
               );
@@ -250,7 +250,7 @@ class _RouteWidget2State extends State<RouteWidget2> {
                 padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
                 child: SizedBox(height:20 , width: 10, child: CustomDivider(
                   height: 2,dashWidth: 1,axis: Axis.vertical,
-                  color: Get.isDarkMode ? Colors.white : Colors.black,
+                  color: Get.isDarkMode ? Theme.of(context).primaryColor : Colors.black,
                 )),
               ) :
               const SizedBox(),
@@ -275,7 +275,7 @@ class _RouteWidget2State extends State<RouteWidget2> {
               ),
 
               if(widget.entrance.isNotEmpty)
-                Divider(color: Colors.white),
+                Divider(color: Theme.of(context).primaryColor),
 
               if(widget.entrance.isNotEmpty)
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [

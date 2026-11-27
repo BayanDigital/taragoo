@@ -62,7 +62,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
           Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
             child: Text('trip_details'.tr,style: textBold.copyWith(
-              fontSize: Dimensions.fontSizeDefault,color: Colors.white,
+              fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).primaryColor,
             )),
           ),
 
@@ -85,10 +85,10 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
             child: Column(children: [
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Row(children: [
-                  Image.asset(Images.farePrice,height: 15,width: 15, color: Colors.white),
+                  Image.asset(Images.farePrice,height: 15,width: 15, color: Theme.of(context).primaryColor),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                  Text('fare_fee'.tr,style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault)),
+                  Text('fare_fee'.tr,style: textRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
                 ]),
 
                 Container(
@@ -103,7 +103,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
                       rideController.tripDetails?.discountActualFare ?? 0 :
                       rideController.tripDetails?.actualFare ?? 0,
                     ),
-                    style: textRobotoBold.copyWith(fontSize: Dimensions.fontSizeSmall,color: Colors.white),
+                    style: textRobotoBold.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).primaryColor),
                   ),
                 )
               ]),
@@ -111,11 +111,11 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Expanded(child: Row(children: [
-                  Image.asset(Images.paymentTypeIcon,height: 15,width: 15, color: Colors.white),
+                  Image.asset(Images.paymentTypeIcon,height: 15,width: 15, color:Theme.of(context).primaryColor),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Text('payment'.tr,style: textRegular.copyWith(
-                    color: Colors.white,fontSize: Dimensions.fontSizeDefault,
+                    color: Theme.of(context).primaryColor,fontSize: Dimensions.fontSizeDefault,
                   )),
                 ])),
 
@@ -123,7 +123,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
                     rideController.tripDetails?.paymentMethod?.replaceAll(RegExp('[\\W_]+'),' ').capitalize ?? 'cash'.tr,
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(color: Theme.of(context).primaryColor),
                   ),
                 )
               ]),
@@ -153,7 +153,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
               boxShadow: const BoxShadow(blurRadius: 0),
 
               buttonColor: Colors.transparent,
-              backgroundColor: Colors.white,
+              backgroundColor: Theme.of(context).primaryColor,
               baseColor: Theme.of(context).colorScheme.error,
             ))
         ]) :
@@ -178,9 +178,9 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
               buttonText: 'no_continue_trip'.tr,
               showBorder: true,
               transparent: true,
-              backgroundColor: Colors.white,
-              borderColor: Colors.white,
-              textColor: Theme.of(context).primaryColor,
+              backgroundColor:Theme.of(context).primaryColor,
+              borderColor:Theme.of(context).primaryColor,
+              textColor: Theme.of(context).cardColor,
               radius: Dimensions.paddingSizeSmall,
               onPressed: (){
                 currentState = 0;
@@ -193,8 +193,8 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
               buttonText: 'submit'.tr,
               showBorder: true,
               transparent: true,
-              textColor:  Colors.white ,
-              borderColor:Colors.white,
+              textColor: Theme.of(context).primaryColor ,
+              borderColor:Theme.of(context).primaryColor,
               radius: Dimensions.paddingSizeSmall,
               onPressed: (){
                 if(rideController.currentRideState == RideState.acceptingRider){

@@ -29,7 +29,7 @@ class HomeCouponWidget extends StatelessWidget {
               )),
 
               InkWell(
-                onTap: () => Get.to(() => MyOfferScreen(isCoupon: true, fromDashboard: true)),
+                onTap: () => Get.to(() => MyOfferScreen(fromDashboard: true)),
                 child: Text('see_all'.tr,style: textRegular.copyWith(
                   color: Get.isDarkMode ?
                   Theme.of(context).primaryColor :

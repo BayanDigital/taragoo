@@ -1,12 +1,11 @@
 import 'package:get/get.dart';
-import 'package:ride_sharing_user_app/features/onboard/domain/models/on_boarding_model.dart';
 import 'package:ride_sharing_user_app/localization/language_model.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'Like';
+  static const String appName = 'Taraago';
 
-  static const String baseUrl = 'http://liketaxi.yoofiy.com';
+  static const String baseUrl = 'https://taraago.mazaad.live';
   static const double appVersion = 2.4; /// Flutter SDK 3.29.2
   static const String fontFamily = 'Almarai';
   static const double coverageRadiusInMeter = 50;
@@ -140,9 +139,5 @@ class AppConstants {
   static const int limitOfPickedIdentityImageNumber = 2;
   static const double limitOfPickedImageSizeInMB = 2;
 
-  static List<OnBoardingModel> onBoardPagerData = [
-    OnBoardingModel(title: 'on_boarding_1_title'.tr, image: 'assets/image/onBoarding1.png', subTitle: 'on_boarding_1_subtitle'.tr),
-    OnBoardingModel(title: 'on_boarding_2_title'.tr, image: 'assets/image/onBoarding2.png', subTitle: 'on_boarding_2_subtitle'.tr),
-    OnBoardingModel(title: 'on_boarding_3_title'.tr, image: 'assets/image/onBoarding3.png', subTitle: 'on_boarding_3_subtitle'.tr),
-  ];
+
 }

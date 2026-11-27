@@ -41,7 +41,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       child: Scaffold(
         drawer: AppDrawer(),
         body: BodyWidget(
-          appBar: AppBarWidget(title: 'profile_info', showBackButton: false, onBackPressed: () {
+          appBar: AppBarWidget(title: 'profile_info', showBackButton: true, onBackPressed: () {
             if(widget.fromLogin) {
               onBackPressed();
             }else{

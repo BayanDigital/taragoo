@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/features/dashboard/screens/dashboard_screen.dart';
 
 import '../../common_widgets/confirmation_dialog_widget.dart';
 import '../../common_widgets/image_widget.dart';
@@ -132,7 +133,7 @@ class AppDrawer extends StatelessWidget {
               ),
             ),
             ProfileMenuItem(title: 'home', icon: Images.home,
-              onTap: () => Get.to(() => const SetDestinationScreenn()),
+              onTap: () => Get.to(() => const DashboardScreen()),
             ),
             ProfileMenuItem(
               title: 'notifications', icon: Images.notification,
@@ -150,9 +151,7 @@ class AppDrawer extends StatelessWidget {
               onTap: () => Get.to(() => const MessageListScreen()),
             ),
 
-            ProfileMenuItem(title: 'my_wallet', icon: Images.profileMyWallet,
-              onTap: () => Get.to(() => const WalletScreen()),
-            ),
+
 
             ProfileMenuItem(title: 'my_offer', icon: Images.paymentAndVoucher,
               onTap: () => Get.to(() => MyOfferScreen()),
@@ -161,7 +160,7 @@ class AppDrawer extends StatelessWidget {
             ProfileMenuItem(title: 'my_trips', icon: Images.tripIcon,
               onTap: () => Get.to(() => const TripScreen(fromProfile: true)),
             ),
-
+/*
             ProfileMenuItem(title: 'safety', icon: Images.safe,
               onTap: () => Get.to(() => const SafetySetupScreen()),
             ),
@@ -179,15 +178,15 @@ class AppDrawer extends StatelessWidget {
               ProfileMenuItem(
                 title: 'refer_and_earn', icon: Images.referralIcon1,
                 onTap: () => Get.to(() => const ReferAndEarnScreen()),
-              ),
-
+              ),*/
+/*
             if(Get
                 .find<ConfigController>()
                 .config
                 ?.levelStatus ?? false)
               ProfileMenuItem(title: 'my_level', icon: Images.myLevelIcon,
                 onTap: () => Get.to(() => const MyLevelScreen()),
-              ),
+              ),*/
 
             ProfileMenuItem(
               title: 'help_support', icon: Images.profileHelpSupport,

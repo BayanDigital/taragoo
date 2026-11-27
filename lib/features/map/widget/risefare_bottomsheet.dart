@@ -35,7 +35,7 @@ class _RaiseFareBottomSheetState extends State<RaiseFareBottomSheet> {
               entrance: rideController.tripDetails == null ? locationController.entranceController.text : rideController.tripDetails!.entrance ?? '',
           ),
 
-          Divider(color: Colors.white.withValues(alpha:0.15)),
+          Divider(color: Theme.of(context).primaryColor.withValues(alpha:0.15)),
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
           RiseFareWidget(expandableKey: widget.expandableKey, fromPage: RiseFare.ride),

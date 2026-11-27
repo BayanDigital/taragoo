@@ -18,7 +18,6 @@ class _RideCategoryWidgetState extends State<RideCategoryWidget> {
   @override
   void initState() {
     super.initState();
-    // أول ما الصفحة تفتح اختار أول كاتيجوري
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (Get.find<CategoryController>().categoryList != null &&
           Get.find<CategoryController>().categoryList!.isNotEmpty) {

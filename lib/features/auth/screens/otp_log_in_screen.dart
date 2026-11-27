@@ -13,6 +13,8 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 
+import '../../../util/images.dart';
+
 class OtpLoginScreen extends StatefulWidget {
   final bool fromSignIn;
   const OtpLoginScreen({super.key, this.fromSignIn = false});
@@ -37,145 +39,147 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
     return SafeArea(
       top: false,
       child: Scaffold(
-        body: GetBuilder<AuthController>(builder: (authController){
-          return Center(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
-                      ]),
-                    Center(
-                      child: Text('${'welcome_to'.tr} ',textAlign: TextAlign.center,
-                        style: textBold.copyWith(color: Theme.of(context).primaryColor,fontSize: Dimensions.fontSizeOverLarge,fontWeight: FontWeight.w800),
+
+        body: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFFFFFFFF),
+                Color(0xFFFFFFFF),
+                Color(0xFFECE9FF),
+              ],
+            ),
+          ), child: GetBuilder<AuthController>(builder: (authController){
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.only(left: Dimensions.paddingSize,right: Dimensions.paddingSize,top: 50),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Image.asset(
+                      Images.logo,
+                      width: 160,
+                    ),
+                  ),
+                  Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                    ]),
+
+
+                  CustomTextField(
+                    isCodePicker: true,
+                    hintText: 'phone'.tr,
+                    borderRadius: 28,
+                    inputType: TextInputType.number,
+                    countryDialCode: authController.countryDialCode,
+                    prefixHeight: 70,
+                    controller: phoneController,
+                    focusNode: phoneNode,
+                    inputAction: TextInputAction.done,
+                    onCountryChanged: (CountryCode countryCode){
+                      authController.countryDialCode = countryCode.dialCode!;
+                      authController.setCountryCode(countryCode.dialCode!);
+                    },
+                    autoFocus: phoneController.text.isEmpty,
+                  ),
+                  const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                  authController.isOtpSending ?
+                  Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+                  ButtonWidget(
+                    buttonText: 'send_otp'.tr,
+
+                    onPressed: () {
+                      String phone = phoneController.text.trim();
+
+                      if(phone.isEmpty) {
+                        showCustomSnackBar('enter_your_phone_number'.tr);
+                        FocusScope.of(context).requestFocus(phoneNode);
+                      }else if(!GetUtils.isPhoneNumber(authController.countryDialCode + phone)) {
+                        showCustomSnackBar('phone_number_is_not_valid'.tr);
+                      }else {
+                       if(Get.find<ConfigController>().config?.isFirebaseOtpVerification ?? false){
+                         authController.firebaseOtpSend(authController.countryDialCode + phone);
+                       }else if(Get.find<ConfigController>().config?.isSmsGateway ?? false){
+                         authController.sendOtp(authController.countryDialCode + phone).then((value) {
+                           if(value.statusCode == 200) {
+                             Get.to(() =>  VerificationScreen(
+                               number: authController.countryDialCode + phone,
+                               fromOtpLogin: widget.fromSignIn,
+                             ));
+                           }
+                         });
+                       }else{
+                         showCustomSnackBar('sms_gateway_not_integrate'.tr);
+                       }
+                      }
+                    },
+                    radius: 28,
+                  ),
+
+                  Row(children: [
+                      const Expanded(child: Divider(thickness: .125)),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall,vertical: 8),
+                        child: Text('or'.tr ,style: textRegular.copyWith(color: Theme.of(context).hintColor)),
                       ),
-                    ),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                    Center(
-                      child: Text(
-                        'log_in_message'.tr,textAlign: TextAlign.center,
-                        style: textMedium.copyWith(color: Theme.of(context).hintColor,fontSize: Dimensions.fontSizeLarge),
-                        maxLines: 2,
-                      ),
-                    ),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
+                      const Expanded(child: Divider(thickness: .125)),
+                    ]),
 
-                    CustomTextField(
-                      isCodePicker: true,
-                      hintText: 'phone'.tr,
-                      borderRadius: 10,
-                      inputType: TextInputType.number,
-                      countryDialCode: authController.countryDialCode,
-                      prefixHeight: 70,
-                      controller: phoneController,
-                      focusNode: phoneNode,
-                      inputAction: TextInputAction.done,
-                      onCountryChanged: (CountryCode countryCode){
-                        authController.countryDialCode = countryCode.dialCode!;
-                        authController.setCountryCode(countryCode.dialCode!);
-                      },
-                      autoFocus: phoneController.text.isEmpty,
-                    ),
-                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                  ButtonWidget(
+                    showBorder: true,
+                    borderWidth: 1,
+                    transparent: true,
+                    buttonText: 'log_in'.tr,
+                    onPressed: () => Get.back(),
+                    radius: 28,
+                  ),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                    authController.isOtpSending ?
-                    Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
-                    ButtonWidget(
-                      buttonText: 'send_otp'.tr,
-
-                      onPressed: () {
-                        String phone = phoneController.text.trim();
-
-                        if(phone.isEmpty) {
-                          showCustomSnackBar('enter_your_phone_number'.tr);
-                          FocusScope.of(context).requestFocus(phoneNode);
-                        }else if(!GetUtils.isPhoneNumber(authController.countryDialCode + phone)) {
-                          showCustomSnackBar('phone_number_is_not_valid'.tr);
-                        }else {
-                         if(Get.find<ConfigController>().config?.isFirebaseOtpVerification ?? false){
-                           authController.firebaseOtpSend(authController.countryDialCode + phone);
-                         }else if(Get.find<ConfigController>().config?.isSmsGateway ?? false){
-                           authController.sendOtp(authController.countryDialCode + phone).then((value) {
-                             if(value.statusCode == 200) {
-                               Get.to(() =>  VerificationScreen(
-                                 number: authController.countryDialCode + phone,
-                                 fromOtpLogin: widget.fromSignIn,
-                               ));
-                             }
-                           });
-                         }else{
-                           showCustomSnackBar('sms_gateway_not_integrate'.tr);
-                         }
-                        }
-                      },
-                      radius: 10,
-                    ),
-
-                    Row(children: [
-                        const Expanded(child: Divider(thickness: .125)),
-
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall,vertical: 8),
-                          child: Text('or'.tr ,style: textRegular.copyWith(color: Theme.of(context).hintColor)),
+                  if(!(Get.find<ConfigController>().config?.externalSystem ?? false))
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('${'do_not_have_an_account'.tr} ',
+                          style: textMedium.copyWith(
+                            fontSize: Dimensions.fontSizeDefault,
+                            color: Theme.of(context).hintColor,
+                          ),
                         ),
 
-                        const Expanded(child: Divider(thickness: .125)),
-                      ]),
+                        TextButton(
+                          onPressed: () {
+                            Get.to(() => const SignUpScreen());
+                          },
+                          style: TextButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size(50,30),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
 
-                    ButtonWidget(
-                      showBorder: true,
-                      borderWidth: 1,
-                      transparent: true,
-                      buttonText: 'log_in'.tr,
-                      onPressed: () => Get.back(),
-                      radius: 10,
-                    ),
-                    const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                    if(!(Get.find<ConfigController>().config?.externalSystem ?? false))
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text('${'do_not_have_an_account'.tr} ',
-                            style: textMedium.copyWith(
-                              fontSize: Dimensions.fontSizeDefault,
-                              color: Theme.of(context).hintColor,
-                            ),
                           ),
+                          child: Text('sign_up'.tr, style: textMedium.copyWith(
+                            color: Theme.of(context).primaryColor,
+                            fontSize: Dimensions.fontSizeDefault,
+                          )),
+                        )
+                      ],
+                    ),
 
-                          TextButton(
-                            onPressed: () {
-                              Get.to(() => const SignUpScreen());
-                            },
-                            style: TextButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                              minimumSize: const Size(50,30),
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  SizedBox(height: MediaQuery.of(context).size.height*0.1),
 
-                            ),
-                            child: Text('sign_up'.tr, style: textMedium.copyWith(
-                              decoration: TextDecoration.underline,
-                              color: Theme.of(context).primaryColor,
-                              fontSize: Dimensions.fontSizeDefault,
-                            )),
-                          )
-                        ],
-                      ),
-
-                    SizedBox(height: MediaQuery.of(context).size.height*0.1),
-
-                  ],
-                ),
+                ],
               ),
             ),
           );
         }),
-      ),
+      ),)
     );
   }
 }

@@ -1,10 +1,12 @@
+
 import 'dart:async';
 import 'dart:io';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/features/dashboard/screens/dashboard_screen.dart';
 import 'package:ride_sharing_user_app/features/maintainance_mode/maintainance_screen.dart';
-import 'package:ride_sharing_user_app/features/onboard/screens/onboarding_screen.dart';
 import 'package:ride_sharing_user_app/features/refund_request/controllers/refund_request_controller.dart';
 import 'package:ride_sharing_user_app/features/splash/domain/models/config_model.dart';
 import 'package:ride_sharing_user_app/features/splash/screens/app_version_warning_screen.dart';
@@ -25,245 +27,420 @@ import 'package:app_links/app_links.dart';
 
 import '../../home/screens/home_screen.dart';
 import '../../set_destination/screens/set_destination_screen.dart';
-
+import 'choose_login.dart';
 
 class SplashScreen extends StatefulWidget {
-  final Map<String,dynamic>? notificationData;
-  final String? userName;
-  const SplashScreen({super.key, this.notificationData, this.userName});
+final Map<String, dynamic>? notificationData;
+final String? userName;
 
-  @override
-  State<SplashScreen> createState() => _SplashScreenState();
+const SplashScreen({
+super.key,
+this.notificationData,
+this.userName,
+});
+
+@override
+State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
-  StreamSubscription<List<ConnectivityResult>>? _onConnectivityChanged;
-  final AppLinks _appLinks = AppLinks();
-  StreamSubscription? _sub;
-  late AnimationController _controller;
-  late Animation _animation;
+class _SplashScreenState extends State<SplashScreen>
+with SingleTickerProviderStateMixin {
 
+StreamSubscription<List<ConnectivityResult>>? _onConnectivityChanged;
 
-  @override
-  void initState() {
-    super.initState();
+final AppLinks _appLinks = AppLinks();
 
-    _controller = AnimationController(vsync: this, duration: const Duration(seconds: 1));
-    _animation = Tween(begin: 0.0, end: 1.0).animate(_controller)
-      ..addListener(() {
-        setState(() {});
-      });
+StreamSubscription? _sub;
 
+late AnimationController _controller;
+late Animation<double> _animation;
 
-    _controller.repeat(max: 1);
-    _controller.forward();
+bool _startupStarted = false;
 
-    Get.find<ConfigController>().initSharedData();
+@override
+void initState() {
+super.initState();
 
-    _checkConnectivity();
-  }
+_controller = AnimationController(
+vsync: this,
+duration: const Duration(seconds: 1),
+);
 
-  void _checkConnectivity(){
-    bool isFirst = true;
-    _onConnectivityChanged = Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> result) {
-      bool isConnected = result.contains(ConnectivityResult.wifi) || result.contains(ConnectivityResult.mobile);
-      if(!isFirst || !isConnected) {
-        ScaffoldMessenger.of(Get.context!).removeCurrentSnackBar();
-        ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-        ScaffoldMessenger.of(Get.context!).showSnackBar(SnackBar(
-          backgroundColor: isConnected ? Colors.green : Colors.red,
-          duration: Duration(seconds: isConnected ? 3 : 6000),
-          content: Text(
-            isConnected ? 'connected'.tr : 'no_connection'.tr,
-            textAlign: TextAlign.center,
-          ),
-        ));
-        if(isConnected) {
-          _handleIncomingLinks();
-        }
-      }else{
-        ScaffoldMessenger.of(Get.context!).removeCurrentSnackBar();
-        ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-        _handleIncomingLinks();
-      }
-      isFirst = false;
-    });
-  }
+_animation = Tween<double>(
+begin: 0.0,
+end: 1.0,
+).animate(_controller)
+..addListener(() {
+if (mounted) {
+setState(() {});
+}
+});
 
+_controller.forward();
 
-  void _handleIncomingLinks() {
-    Get.find<TripController>().getRideCancellationReasonList();
-    Get.find<TripController>().getParcelCancellationReasonList();
-    Get.find<RefundRequestController>().getParcelRefundReasonList();
-    FirebaseHelper().subscribeFirebaseTopic();
+Get.find<ConfigController>().initSharedData();
 
-    Get.find<ConfigController>().getConfigData().then((value){
+_checkConnectivity();
+}
 
+// Check Internet Connection
+void _checkConnectivity() async {
 
-      if(_isForceUpdate(Get.find<ConfigController>().config)) {
-        Get.offAll(()=> const AppVersionWarningScreen());
-      }else{
-        _appLinks.getInitialLink().then((Uri? uri) {
-          if (uri != null) {
-            _handleUri(uri);
-          }else{
-            _route();
-            if(GetPlatform.isIOS){
-              _sub = _appLinks.uriLinkStream.listen((Uri? uri) {
-                if (uri != null) {
-                  _handleUri(uri);
-                }
-              });
-            }
-          }
-        });
-      }
+final connectivity = Connectivity();
 
-    });
+final result = await connectivity.checkConnectivity();
 
-  }
+bool isConnected =
+result.contains(ConnectivityResult.wifi) ||
+result.contains(ConnectivityResult.mobile) ||
+result.contains(ConnectivityResult.ethernet);
 
+if (isConnected) {
+_startApp();
+} else {
+debugPrint('SPLASH: No Internet Connection');
+}
 
-  bool _isForceUpdate(ConfigModel? config) {
-    double minimumVersion = Platform.isAndroid
-        ? config?.androidAppMinimumVersion ?? 0
-        : Platform.isIOS
-        ? config?.iosAppMinimumVersion ?? 0
-        : 0;
+_onConnectivityChanged =
+connectivity.onConnectivityChanged.listen((result) {
 
-    return minimumVersion > 0 && minimumVersion > AppConstants.appVersion;
-  }
+bool isConnected =
+result.contains(ConnectivityResult.wifi) ||
+result.contains(ConnectivityResult.mobile) ||
+result.contains(ConnectivityResult.ethernet);
 
+debugPrint('CONNECTIVITY: $result');
 
+if (isConnected && !_startupStarted) {
+_startApp();
+}
 
+if (!isConnected && mounted) {
+ScaffoldMessenger.of(context).showSnackBar(
+SnackBar(
+content: Text('no_connection'.tr),
+backgroundColor: Colors.red,
+duration: const Duration(seconds: 5),
+),
+);
+}
+});
+}
 
+void _startApp() {
+if (_startupStarted) return;
 
+_startupStarted = true;
 
-  void _handleUri(Uri uri) {
-    final String? fromMartPhone = uri.queryParameters['phone'];
-    final String? fromMartPassword = uri.queryParameters['password'];
-    final String? fromCountryCode = uri.queryParameters['country_code'];
-    if(Get.find<AuthController>().getUserToken().isNotEmpty){
-      Get.find<ProfileController>().getProfileInfo().then((value) {
-        if(value.statusCode == 200) {
-          Get.find<AuthController>().updateToken();
-          if(Get.find<ProfileController>().profileModel?.data?.phone == '+${fromCountryCode!.trim()}$fromMartPhone'){
-            _route();
-          }else{
-            Get.find<AuthController>().externalLogin('+${fromCountryCode.trim()}', fromMartPhone!, fromMartPassword!);
-          }
-        }
-      });
+debugPrint('SPLASH: Starting App');
 
-    }else{
-      Get.find<AuthController>().externalLogin('+${fromCountryCode!.trim()}', fromMartPhone!, fromMartPassword!);
-    }
-  }
+_handleIncomingLinks();
+}
 
-  void _route() async {
+// Handle Incoming Links and Config
+void _handleIncomingLinks() {
 
-    if(Get.find<AuthController>().getUserToken().isNotEmpty){
-      PusherHelper.initializePusher();
-    }
+debugPrint('SPLASH: Handle Incoming Links Started');
 
-    Future.delayed(const Duration(seconds: 3), () {
-      if(Get.find<AuthController>().isLoggedIn()) {
-        forLoginUserRoute();
-      }else{
-        forNotLoginUserRoute();
-      }
-    });
+Get.find<TripController>().getRideCancellationReasonList();
 
-  }
+Get.find<TripController>().getParcelCancellationReasonList();
 
-  void forNotLoginUserRoute(){
-    if(Get.find<ConfigController>().config!.maintenanceMode != null &&
-        Get.find<ConfigController>().config!.maintenanceMode!.maintenanceStatus == 1 &&
-        Get.find<ConfigController>().config!.maintenanceMode!.selectedMaintenanceSystem!.userApp == 1
-    ){
-      Get.offAll(() => const MaintenanceScreen());
-    }else{
-      if (Get.find<ConfigController>().showIntro()) {
-        Get.offAll(() => const OnBoardingScreen());
-      }else {
-        Get.offAll(() => const SignInScreen());
-      }
-    }
-  }
+Get.find<RefundRequestController>().getParcelRefundReasonList();
 
-  void forLoginUserRoute(){
-    if(widget.notificationData != null) {
-      NotificationHelper.notificationRouteCheck(widget.notificationData!, formSplash: true, userName: widget.userName);
+FirebaseHelper().subscribeFirebaseTopic();
 
-    }else if(Get.find<LocationController>().getUserAddress() != null
-        && Get.find<LocationController>().getUserAddress()!.address != null
-        && Get.find<LocationController>().getUserAddress()!.address!.isNotEmpty) {
+Get.find<ConfigController>().getConfigData().then((value) {
 
-      Get.find<ProfileController>().getProfileInfo().then((value) {
-        if(value.statusCode == 200) {
-          Get.find<AuthController>().updateToken();
-          if(value.body['data']['is_profile_verified'] == 1) {
-            Get.find<AuthController>().remainingFindingRideTime();
-            Get.offAll(()=> const SetDestinationScreenn());
-            // Get.find<RideController>().getCurrentRideStatus();
-          }else {
-            Get.offAll(() => const EditProfileScreen(fromLogin: true));
-          }
-        }
-      });
+debugPrint('SPLASH: Config Loaded');
 
-    }else{
-      Get.offAll(() => const AccessLocationScreen());
-    }
-  }
+final config = Get.find<ConfigController>().config;
 
-  @override
-  void dispose() {
-    _controller.dispose();
-    _onConnectivityChanged?.cancel();
-    super.dispose();
-  }
-  @override
-  Widget build(BuildContext context) {
+if (config == null) {
+debugPrint('SPLASH ERROR: Config is NULL');
+return;
+}
 
-    return Scaffold(
+if (_isForceUpdate(config)) {
 
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(0xFFE0E0E0),
-              Color(0xB22ECC71),
-            ],
-            stops: [0.0, 1.0],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
+debugPrint('SPLASH: Force Update Required');
 
-        ),
-        alignment: Alignment.center,
-        child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.end, children: [
+Get.offAll(() => const AppVersionWarningScreen());
 
-          Stack(alignment: AlignmentDirectional.bottomCenter, children: [
+} else {
 
-            Container(
-              transform: Matrix4.translationValues(0, 320 - (320 * double.tryParse(_animation.value.toString())!), 0),
-              child: Column(children: [
-                Opacity(
-                  opacity: _animation.value,
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 120 - ((120 * double.tryParse(_animation.value.toString())!))),
-                    child: Image.asset(Images.logo,width: 160),
-                  ),
-                ),
-                const SizedBox(height: 50),]
-            ),
+debugPrint('SPLASH: Checking Deep Link');
 
+_appLinks.getInitialLink().then((Uri? uri) {
 
-            )]),
+if (uri != null) {
 
-        ]),
-      ),
-    );
-  }
+debugPrint('SPLASH: Deep Link Found: $uri');
+
+_handleUri(uri);
+
+} else {
+
+debugPrint('SPLASH: No Deep Link - Routing');
+
+_route();
+
+if (GetPlatform.isIOS) {
+_sub = _appLinks.uriLinkStream.listen((Uri? uri) {
+if (uri != null) {
+_handleUri(uri);
+}
+});
+}
+}
+
+}).catchError((error) {
+
+debugPrint('SPLASH DEEP LINK ERROR: $error');
+
+_route();
+});
+}
+
+}).catchError((error) {
+
+debugPrint('SPLASH CONFIG ERROR: $error');
+
+});
+}
+
+// Force Update Check
+bool _isForceUpdate(ConfigModel? config) {
+
+double minimumVersion = Platform.isAndroid
+? config?.androidAppMinimumVersion ?? 0
+    : Platform.isIOS
+? config?.iosAppMinimumVersion ?? 0
+    : 0;
+
+return minimumVersion > 0 &&
+minimumVersion > AppConstants.appVersion;
+}
+
+// Handle Deep Link
+void _handleUri(Uri uri) {
+
+final String? fromMartPhone = uri.queryParameters['phone'];
+
+final String? fromMartPassword = uri.queryParameters['password'];
+
+final String? fromCountryCode = uri.queryParameters['country_code'];
+
+if (Get.find<AuthController>().getUserToken().isNotEmpty) {
+
+Get.find<ProfileController>().getProfileInfo().then((value) {
+
+if (value.statusCode == 200) {
+
+Get.find<AuthController>().updateToken();
+
+if (Get.find<ProfileController>().profileModel?.data?.phone ==
+'+${fromCountryCode!.trim()}$fromMartPhone') {
+
+_route();
+
+} else {
+
+Get.find<AuthController>().externalLogin(
+'+${fromCountryCode.trim()}',
+fromMartPhone!,
+fromMartPassword!,
+);
+}
+}
+});
+
+} else {
+
+Get.find<AuthController>().externalLogin(
+'+${fromCountryCode!.trim()}',
+fromMartPhone!,
+fromMartPassword!,
+);
+}
+}
+
+// App Routing
+void _route() async {
+
+debugPrint('SPLASH ROUTE: Started');
+
+if (Get.find<AuthController>().getUserToken().isNotEmpty) {
+PusherHelper.initializePusher();
+}
+
+await Future.delayed(const Duration(seconds: 3));
+
+if (!mounted) return;
+
+bool loggedIn = Get.find<AuthController>().isLoggedIn();
+
+debugPrint('SPLASH ROUTE: Logged In = $loggedIn');
+
+if (loggedIn) {
+
+debugPrint('SPLASH ROUTE: Going To Login User Route');
+
+forLoginUserRoute();
+
+} else {
+
+debugPrint('SPLASH ROUTE: Going To Not Login User Route');
+
+forNotLoginUserRoute();
+}
+}
+
+// Not Logged In User Routing
+void forNotLoginUserRoute() {
+
+final config = Get.find<ConfigController>().config;
+
+final maintenanceMode = config?.maintenanceMode;
+
+final maintenanceSystem =
+maintenanceMode?.selectedMaintenanceSystem;
+
+final isMaintenance =
+maintenanceMode?.maintenanceStatus == 1 &&
+maintenanceSystem?.userApp == 1;
+
+if (isMaintenance) {
+
+Get.offAll(() => const MaintenanceScreen());
+
+} else {
+
+if (Get.find<ConfigController>().showIntro()) {
+
+Get.offAll(() => const WelcomeScreen());
+
+} else {
+
+Get.offAll(() => const SignInScreen());
+
+}
+}
+}
+
+// Logged In User Routing
+void forLoginUserRoute() {
+
+if (widget.notificationData != null) {
+
+NotificationHelper.notificationRouteCheck(
+widget.notificationData!,
+formSplash: true,
+userName: widget.userName,
+);
+
+} else if (
+Get.find<LocationController>().getUserAddress() != null &&
+Get.find<LocationController>().getUserAddress()!.address != null &&
+Get.find<LocationController>()
+    .getUserAddress()!
+    .address!
+    .isNotEmpty
+) {
+
+Get.find<ProfileController>().getProfileInfo().then((value) {
+
+if (value.statusCode == 200) {
+
+Get.find<AuthController>().updateToken();
+
+if (value.body['data']['is_profile_verified'] == 1) {
+
+Get.find<AuthController>().remainingFindingRideTime();
+
+Get.offAll(() => const DashboardScreen());
+
+} else {
+
+Get.offAll(
+() => const EditProfileScreen(fromLogin: true),
+);
+}
+}
+});
+
+} else {
+
+Get.offAll(() => const AccessLocationScreen());
+}
+}
+
+@override
+void dispose() {
+
+_controller.dispose();
+
+_onConnectivityChanged?.cancel();
+
+_sub?.cancel();
+
+super.dispose();
+}
+
+@override
+Widget build(BuildContext context) {
+
+return Scaffold(
+backgroundColor: const Color(0xFFEEEBFF),
+
+body: Container(
+alignment: Alignment.center,
+
+child: Column(
+mainAxisSize: MainAxisSize.min,
+mainAxisAlignment: MainAxisAlignment.end,
+
+children: [
+
+Stack(
+alignment: AlignmentDirectional.bottomCenter,
+
+children: [
+
+Container(
+transform: Matrix4.translationValues(
+0,
+320 - (320 * _animation.value),
+0,
+),
+
+child: Column(
+children: [
+
+Opacity(
+opacity: _animation.value,
+
+child: Padding(
+padding: EdgeInsets.only(
+left: 120 - (120 * _animation.value),
+),
+
+child: Image.asset(
+Images.logo,
+width: 160,
+),
+),
+),
+
+const SizedBox(height: 50),
+],
+),
+),
+],
+),
+],
+),
+),
+);
+}
 }

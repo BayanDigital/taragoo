@@ -66,6 +66,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
     return SafeArea(
       top: false,
       child: Scaffold(
+        backgroundColor: Color(0xFFEEEBFF),
         body: BodyWidget(
           appBar: AppBarWidget(title: 'add_address'.tr, centerTitle: true),
           body: GetBuilder<AddressController>(builder: (addressController) {
@@ -206,7 +207,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                         borderRadius: 10,
                         hintText: 'address_level_name'.tr,
                         inputType: TextInputType.streetAddress,
-                        prefixIcon: Images.location,
+                        prefixIcon: Icons.pin_drop_outlined,
                         controller: addressLevelController,
                         inputAction: TextInputAction.next,
                       ),
@@ -217,7 +218,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                       borderRadius: 10,
                       hintText: 'pick_location'.tr,
                       inputType: TextInputType.name,
-                      prefixIcon: Images.location,
+                      prefixIcon: Icons.pin_drop_outlined,
                       read: true,
                       controller: Get.find<LocationController>().locationController,
                       inputAction: TextInputAction.next,
@@ -231,7 +232,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                       borderRadius: 10,
                       hintText: 'name'.tr,
                       inputType: TextInputType.name,
-                      prefixIcon: Images.person,
+                      prefixIcon: Icons.person,
                       controller: nameController,
                       inputAction: TextInputAction.next,
                     ),
@@ -240,7 +241,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                     CustomTextField(
                       hintText: 'phone'.tr,
                       inputType: TextInputType.name,
-                      prefixIcon: Images.call,
+                      prefixIcon: Icons.call,
                       controller: phoneController,
                       inputAction: TextInputAction.next,
                       borderRadius: 10,
@@ -252,7 +253,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                       hintText: 'street'.tr,
                       inputType: TextInputType.name,
                       controller: roadController,
-                      prefixIcon: Images.road,
+                      prefixIcon: Icons.streetview_sharp,
                       inputAction: TextInputAction.next,
                     ),
 
@@ -267,7 +268,6 @@ class _AddNewAddressState extends State<AddNewAddress> {
             return Container(
               height: 70,
               decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
                 boxShadow: [BoxShadow(
                   color: Theme.of(context).primaryColor.withValues(alpha:.1),spreadRadius: 1,
                   blurRadius: 5, offset: Offset.fromDirection(1,1),

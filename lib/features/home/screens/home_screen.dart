@@ -1,4 +1,4 @@
-/*
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -34,6 +34,9 @@ import 'package:ride_sharing_user_app/features/profile/controllers/profile_contr
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
+
+import '../widgets/trip_location.dart';
+import '../widgets/trip_type.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -151,15 +154,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       drawer: AppDrawer(),
+
       body: GetBuilder<ProfileController>(builder: (profileController) {
         return GetBuilder<RideController>(builder: (rideController) {
           return GetBuilder<ParcelController>(builder: (parcelController) {
-            return BodyWidget(
-              appBar: AppBarWidget(
-                title: '',
-                showBackButton: false, isHome: true, fontSize: Dimensions.fontSizeLarge,
-              ),
-              body: RefreshIndicator(
+            return  RefreshIndicator(
                 onRefresh: () async {
                   await loadData(isReload: true);
                 },
@@ -167,21 +166,42 @@ class _HomeScreenState extends State<HomeScreen> {
                   controller: _scrollController,
                   slivers: [
                     SliverToBoxAdapter(child: Column(children: [
+
+                    Stack(
+                    children: [
+                    Image.asset(
+                      "assets/image/home_image.png",
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                        Positioned(
+                          top: 40,
+                          left: 16,
+                          child: Builder(
+                            builder: (context) => IconButton(
+                              onPressed: () {
+                                Scaffold.of(context).openDrawer();
+                              },
+                              icon: const Icon(
+                                Icons.menu,
+                                color: Colors.white,
+                                size: 30,
+                              ),
+                            ),
+                          ),
+                        ),]),
                       Padding(
                         padding: const EdgeInsets.only(
                           top:Dimensions.paddingSize,left: Dimensions.paddingSize,
                           right: Dimensions.paddingSize,
                         ),
                         child: Column(children: [
-                       //   const BannerView(),
+                          const BannerView(),
 
-                          const Padding(
-                            padding: EdgeInsets.only(top:Dimensions.paddingSize),
-                            child: CategoryView(),
-                          ),
+
 
                           if((config?.externalSystem ?? false) && Get.find<AuthController>().isLoggedIn())...[
-                          //  const VisitToMartWidget(),
+                            const VisitToMartWidget(),
                             const SizedBox(height: Dimensions.paddingSizeDefault)
                           ],
 
@@ -198,37 +218,36 @@ class _HomeScreenState extends State<HomeScreen> {
                           }),
 
 
-                        //  const HomeSearchWidget(),
+                       //  const HomeSearchWidget(),
                         ]),
                       ),
                       const SizedBox(height:Dimensions.paddingSizeDefault),
+                      TripTypesWidget(),
+                     //const HomeMyAddress(addressPage: AddressPage.home),
 
-                    //  const HomeMyAddress(addressPage: AddressPage.home),
-
-                      const Padding(
+                 /*     const Padding(
                         padding: EdgeInsets.only(
                           top:Dimensions.paddingSize,left: Dimensions.paddingSize,
                           right: Dimensions.paddingSize,
                         ),
-                      //  child: HomeMapView(title: 'rider_around_you'),
+                        child: HomeMapView(title: 'rider_around_you'),
                       ),
-
+*/
                       if(config?.referralEarningStatus ?? false)
-                     //   const HomeReferralViewWidget(),
+                    //   const HomeReferralViewWidget(),
 
-                    //  const BestOfferWidget(),
-
-                    //  const HomeCouponWidget(),
+                   //  const BestOfferWidget(),
+                  //  const HomeCouponWidget(),
 
                       const SizedBox(height: 100)
                     ])),
                   ],
                 ),
-              ),
+
             );
           });
         });
-      }),/*
+      }),
       floatingActionButton: GetBuilder<RideController>(builder: (rideController){
         if(Get.find<ConfigController>().isShowToolTips){
           showToolTips();
@@ -353,7 +372,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ) :
           const SizedBox()
         ]);
-      }),*/
+      }),
     );
   }
 
@@ -398,4 +417,3 @@ class _HomeScreenState extends State<HomeScreen> {
 
 
 
-*/

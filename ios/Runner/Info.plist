@@ -72,10 +72,10 @@
            <array>
                <dict>
                    <key>CFBundleURLName</key>
-                   <string>com.bayain.LikeUser</string>
+                   <string>com.bayain.Taraago</string>
                    <key>CFBundleURLSchemes</key>
                    <array>
-                       <string>LikeUser</string>
+                       <string>Taraago</string>
                    </array>
                </dict>
            </array>

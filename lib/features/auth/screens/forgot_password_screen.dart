@@ -38,17 +38,52 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return SafeArea(
       top: false,
       child: Scaffold(
-        body: BodyWidget(
-          appBar: AppBarWidget(title: 'forget_password'.tr),
-          body: Center(child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal:Dimensions.paddingSizeLarge),
-            child: GetBuilder<AuthController>(builder: (authController) {
+        body: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFFFFFFFF),
+                Color(0xFFFFFFFF),
+                Color(0xFFECE9FF),
+              ],
+            ),
+          ), child:  SingleChildScrollView(
+          padding: const EdgeInsets.only(left: Dimensions.paddingSize,right: Dimensions.paddingSize,bottom: 150),
+
+
+          child: GetBuilder<AuthController>(builder: (authController) {
               return Column(
 
                 children: [
-                  Center(child: Image.asset(Images.forgotPasswordLogo, width: 250,fit: BoxFit.cover,)),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                  Row(
+                    children: [
+                      Image.asset(
+                        Images.logo,
+                        width: 160,
+                      ),
+                      Spacer(),
+                      Material(
+                        color: Colors.white,
+                        elevation: 10,
+                        borderRadius:  BorderRadius.circular(10),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: InkWell(onTap:(){
+                              Navigator.pop(context);
+                            },child: Icon(Icons.arrow_forward_ios_outlined)),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
 
                   Center(
                     child: Text('forgot_password?'.tr,
@@ -74,7 +109,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     inputType: TextInputType.number,
                     countryDialCode: Get.find<AuthController>().countryDialCode,
                     prefixHeight: 70,
-                    borderRadius: 10,
+                    borderRadius: 28,
                     controller: phoneController,
                     focusNode: phoneNode,
                     inputAction: TextInputAction.done,
@@ -116,12 +151,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         }
                       }
                     },
-                    radius: 10,
+                    radius: 28,
                   ),
                 ],
               );
             }),
-          )),
+          ),
         ),
       ),
     );

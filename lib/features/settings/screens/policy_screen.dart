@@ -30,13 +30,13 @@ class PolicyScreen extends StatelessWidget {
           body: CustomScrollView(slivers: [
             SliverAppBar(
               expandedHeight: 50.0,
-              backgroundColor: Theme.of(context).cardColor,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               iconTheme:  IconThemeData(color: Theme.of(context).primaryColor),
               floating: true,
               pinned: true,
               title: Text(
                 appBarData.title.tr,
-                style: textRegular.copyWith(color: Theme.of(context).primaryColor,fontWeight: FontWeight.w900),
+                style: textRegular.copyWith(color: Theme.of(context).primaryColor),
               ),
               flexibleSpace: FlexibleSpaceBar(
                 collapseMode: CollapseMode.pin,

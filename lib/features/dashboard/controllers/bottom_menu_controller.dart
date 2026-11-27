@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/features/dashboard/screens/dashboard_screen.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/features/location/controllers/location_controller.dart';
 import 'package:ride_sharing_user_app/features/location/view/access_location_screen.dart';
@@ -25,7 +26,7 @@ class BottomMenuController extends GetxController implements GetxService{
   void navigateToDashboard() {
     _currentTab = 0;
     if(Get.find<LocationController>().getUserAddress() != null) {
-      Get.offAll(()=> const SetDestinationScreenn());
+      Get.offAll(()=> const DashboardScreen());
     }else {
       Get.offAll(const AccessLocationScreen());
     }

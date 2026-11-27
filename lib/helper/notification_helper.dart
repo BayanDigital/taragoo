@@ -513,7 +513,7 @@ class NotificationHelper {
 
     }else if(data['action'] == 'refunded_as_coupon'){
       Get.find<CouponController>().getCouponList(1,isUpdate: false).then((value){
-        _toRoute(formSplash,  MyOfferScreen(isCoupon: true));
+        _toRoute(formSplash,  MyOfferScreen());
       });
 
     }else if(data['action'] == 'fund_added_by_admin'){

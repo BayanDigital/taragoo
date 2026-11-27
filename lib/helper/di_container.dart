@@ -33,7 +33,6 @@ import 'package:ride_sharing_user_app/features/notification/domain/repositories/
 import 'package:ride_sharing_user_app/features/notification/domain/repositories/notification_repository_interface.dart';
 import 'package:ride_sharing_user_app/features/notification/domain/services/notification_service.dart';
 import 'package:ride_sharing_user_app/features/notification/domain/services/notification_service_interface.dart';
-import 'package:ride_sharing_user_app/features/onboard/controllers/on_board_page_controller.dart';
 import 'package:ride_sharing_user_app/features/parcel/domain/repositories/parcel_repository.dart';
 import 'package:ride_sharing_user_app/features/parcel/domain/repositories/parcel_repository_interface.dart';
 import 'package:ride_sharing_user_app/features/parcel/domain/services/parcel_service.dart';
@@ -158,7 +157,6 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ConfigController(configServiceInterface: Get.find()));
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find()));
-  Get.lazyPut(() => OnBoardController());
   Get.lazyPut(() => AuthController(authServiceInterface: Get.find()));
   Get.lazyPut(() => NotificationController(notificationServiceInterface: Get.find()));
   Get.lazyPut(() => TripController(tripServiceInterface: Get.find()));

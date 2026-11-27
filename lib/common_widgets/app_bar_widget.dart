@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -45,7 +47,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         iconTheme:  IconThemeData(color: Theme.of(context).primaryColor),
-        backgroundColor: colorAppBar?? Theme.of(context).scaffoldBackgroundColor ,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor ,
         //toolbarHeight: 80,
         automaticallyImplyLeading: false,
         title: InkWell(
@@ -82,7 +84,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
                       title.tr,
                       style: textRegular.copyWith(
                         fontWeight: FontWeight.w800,
-                        fontSize: fontSize ??   Dimensions.fontSizeExtraLarge , color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.9) : Color(0xFF2ECC71),
+                        fontSize: fontSize ??   Dimensions.fontSizeExtraLarge , color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.9) : Color(0xFF4632B7),
                       ), maxLines: 1,textAlign: TextAlign.start, overflow: TextOverflow.ellipsis,
                     ),
 
@@ -161,10 +163,45 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         excludeHeaderSemantics: true,
         titleSpacing: 0,
         leading: showBackButton ?
-        IconButton(
-          icon: const Icon(Icons.arrow_back),
-          color: Get.isDarkMode ? Colors.white.withValues(alpha:0.8) : Color(0xFF2ECC71),
-          onPressed: () => onBackPressed != null ? onBackPressed!() : Navigator.canPop(context) ? Get.back() : Get.offAll(()=> const SetDestinationScreenn()),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.5),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.35),
+                  width: 1,
+                ),
+              ),
+              child: Center(
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new_rounded,
+                    size: 18,
+                  ),
+                  color: Get.isDarkMode
+                      ? Colors.white.withValues(alpha: 0.9)
+                      : const Color(0xFF4632B7),
+                  onPressed: () {
+                    if (onBackPressed != null) {
+                      onBackPressed!();
+                    } else if (Navigator.canPop(context)) {
+                      Get.back();
+                    } else {
+                      Get.offAll(() => const SetDestinationScreenn());
+                    }
+                  },
+                ),
+              ),
+            ),
+          ),
         ) :
 
          IconButton(

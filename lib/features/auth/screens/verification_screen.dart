@@ -57,7 +57,20 @@ class VerificationScreenState extends State<VerificationScreen> {
     return SafeArea(
       top: false,
       child: Scaffold(
-        body: BodyWidget(
+        body: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFFFFFFFF),
+                Color(0xFFFFFFFF),
+                Color(0xFFECE9FF),
+              ],
+            ),
+          ), child: BodyWidget(
           appBar: AppBarWidget(title: ''.tr, showBackButton: true, centerTitle: true),
           body: Center(child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
@@ -177,6 +190,6 @@ class VerificationScreenState extends State<VerificationScreen> {
           )),
         ),
       ),
-    );
+      ));
   }
 }

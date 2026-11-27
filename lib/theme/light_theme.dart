@@ -3,11 +3,11 @@ import 'package:ride_sharing_user_app/util/app_constants.dart';
 
 ThemeData lightTheme = ThemeData(
   fontFamily: AppConstants.fontFamily,
-  primaryColor: const Color(0xFF2ECC71),
+  primaryColor: const Color(0xFF4632B7),
   primaryColorDark: const Color(0xFF007B6C),
   disabledColor: const Color(0xFFBABFC4),
   dialogBackgroundColor: const Color(0xFFEEEEEE),
-  scaffoldBackgroundColor: Colors.white,
+  scaffoldBackgroundColor: Color(0xFFEEEBFF),
   shadowColor: Colors.black.withValues(alpha:0.03),
   textTheme:  const TextTheme(
     bodyMedium: TextStyle(color: Color(0xff1D2D2B)),
@@ -26,7 +26,7 @@ ThemeData lightTheme = ThemeData(
   ),
 
   brightness: Brightness.light,
-  hintColor: const Color(0xFF4D4D4D),
+  hintColor: const Color(0xFF979797),
   cardColor: Colors.white,
   colorScheme: const ColorScheme.light(
       primary: Color(0xFF008C7B),

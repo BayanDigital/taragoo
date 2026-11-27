@@ -109,7 +109,7 @@ class RefundDetailsWidget extends StatelessWidget {
                   InkWell(
                     onTap: (){
                       Get.find<CouponController>().getCouponList(1, isUpdate: false);
-                      Get.to(()=> MyOfferScreen(isCoupon: true));
+                      Get.to(()=> MyOfferScreen());
                     },
                     child: Container(
                       width: Get.width,

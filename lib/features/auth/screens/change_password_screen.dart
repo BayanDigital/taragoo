@@ -36,7 +36,21 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     return SafeArea(
       top: false,
       child: Scaffold(
-        body: BodyWidget(appBar: AppBarWidget(title: widget.fromChangePassword ? 'change_password'.tr : 'reset_password'.tr,
+
+        body:  Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFFFFFFFF),
+                Color(0xFFFFFFFF),
+                Color(0xFFECE9FF),
+              ],
+            ),
+          ), child:BodyWidget(appBar: AppBarWidget(title: widget.fromChangePassword ? 'change_password'.tr : 'reset_password'.tr,
           showBackButton: true, centerTitle: true,
           onBackPressed: (){
             if(widget.fromChangePassword){
@@ -60,7 +74,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       borderRadius: 10,
                       hintText: 'password_hint'.tr,
                       inputType: TextInputType.text,
-                      prefixIcon: Images.lock,
+                      prefixIcon: Icons.lock_outline_sharp,
                       isPassword: true,
                       controller: oldPasswordController,
                       focusNode: oldPasswordFocus,
@@ -74,7 +88,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     borderRadius: 10,
                     hintText: 'password_hint'.tr,
                     inputType: TextInputType.text,
-                    prefixIcon: Images.lock,
+                    prefixIcon: Icons.lock_outline_sharp,
                     isPassword: true,
                     controller: passwordController,
                     focusNode: passwordFocusNode,
@@ -87,7 +101,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     borderRadius: 10,
                     hintText: 'confirm_password'.tr,
                     inputType: TextInputType.text,
-                    prefixIcon: Images.lock,
+                    prefixIcon: Icons.lock_outline_sharp,
                     controller: confirmPasswordController,
                     focusNode: confirmPasswordFocusNode,
                     inputAction: TextInputAction.done,
@@ -132,6 +146,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
         ),
       ),
-    );
+      ));
   }
 }

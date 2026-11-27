@@ -22,9 +22,7 @@ class AccessLocationScreen extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Scaffold(
-        body: BodyWidget(
-          appBar: AppBarWidget(title: 'set_location'.tr,showBackButton: false),
-          body: Center(child: GetBuilder<LocationController>(builder: (locationController) {
+        body: Center(child: GetBuilder<LocationController>(builder: (locationController) {
             return SizedBox(width: 700, child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -39,8 +37,8 @@ class AccessLocationScreen extends StatelessWidget {
                     style: textMedium.copyWith(
                       fontSize: Dimensions.fontSizeExtraLarge,
                       color:Get.isDarkMode ?
-                      Theme.of(context).primaryColorLight :
-                      Theme.of(context).colorScheme.primary,
+                      Theme.of(context).primaryColor :
+                      Theme.of(context).primaryColor,
                     ),
                   ),
 
@@ -51,8 +49,8 @@ class AccessLocationScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: textRegular.copyWith(
                         fontSize: Dimensions.fontSizeSmall,
-                        color:Get.isDarkMode ? Theme.of(context).primaryColorLight :
-                        Theme.of(context).colorScheme.primary,
+                        color:Get.isDarkMode ? Theme.of(context).primaryColor :
+                        Theme.of(context).primaryColor,
                       ),
                     ),
                   ),
@@ -65,7 +63,7 @@ class AccessLocationScreen extends StatelessWidget {
             ));
           })),
         ),
-      ),
+
     );
   }
 }

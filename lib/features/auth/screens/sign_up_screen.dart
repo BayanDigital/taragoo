@@ -47,47 +47,70 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(child: Scaffold(
-      body: GetBuilder<AuthController>(builder: (authController){
-        return Center(child: SingleChildScrollView(
-            child: Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFFFFFFF),
+              Color(0xFFFFFFFF),
+              Color(0xFFECE9FF),
+            ],
+          ),
+        ), child:
+      GetBuilder<AuthController>(builder: (authController){
+        return Padding(
+          padding: const EdgeInsets.only(left: Dimensions.paddingSize,right: Dimensions.paddingSize,bottom: 150),
+          child: Center(child: SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    children: [
+                      Image.asset(
+                        Images.logo,
+                        width: 160,
+                      ),
+                      Spacer(),
+              Material(
+                color: Colors.white,
+                elevation: 10,
+                borderRadius:  BorderRadius.circular(10),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: InkWell(onTap:(){
+                      Navigator.pop(context);
+                    },child: Icon(Icons.arrow_forward_ios_outlined)),
+                  ),
+                ),
+              )
+                    ],
+                  ),
+
                   Center(child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
+
 
                   ])),
-                  SizedBox(height: MediaQuery.of(context).size.height*0.01),
 
-                  Center(
-                    child: Text('sign_up'.tr,
-                      style: textBold.copyWith(
-                        color: Theme.of(context).primaryColor,
-                        fontSize: Dimensions.fontSizeOverLarge,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                  Center(
-                    child: Text(
-                      'sign_up_message'.tr,maxLines: 2,
-                      style: textMedium.copyWith(
-                          color: Theme.of(context).hintColor,fontSize: Dimensions.fontSizeLarge,
-                      ),
-                    ),
-                  ),
+
 
 
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 30.0,top: 30),
+                    padding: const EdgeInsets.only(bottom: 30.0,),
                     child: CustomTextField(
-                      borderRadius: 10,
+                      borderRadius: 28,
                       capitalization: TextCapitalization.words,
                       hintText: 'first_name'.tr,
                       inputType: TextInputType.name,
-                      prefixIcon: Images.person,
                       controller: fNameController,
                       focusNode: fNameNode,
                       nextFocus: lNameNode,
@@ -100,12 +123,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(width: 30),
 
                   CustomTextField(
-                    borderRadius: 10,
+                    borderRadius: 28,
 
                     capitalization: TextCapitalization.words,
                     hintText: 'last_name'.tr,
                     inputType: TextInputType.name,
-                    prefixIcon: Images.person,
                     controller: lNameController,
                     focusNode: lNameNode,
                     nextFocus: phoneNode,
@@ -116,7 +138,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   CustomTextField(
-                    borderRadius: 10,
+                    borderRadius: 28,
                     isCodePicker: true,
                     // prefixIcon: countryDialCode,
                     hintText: 'phone'.tr,
@@ -135,10 +157,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   CustomTextField(
-                    borderRadius: 10,
+                    borderRadius: 28,
                     hintText: 'enter_password'.tr,
                     inputType: TextInputType.text,
-                    prefixIcon: Images.lock,
                     isPassword: true,
                     controller: passwordController,
                     focusNode: passwordNode,
@@ -150,10 +171,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
 
                   CustomTextField(
-                    borderRadius: 10,
+                    borderRadius: 28,
                     hintText: 'enter_confirm_password'.tr,
                     inputType: TextInputType.text,
-                    prefixIcon:Images.lock,
                     controller: confirmPasswordController,
                     focusNode: confirmPasswordNode,
                     nextFocus: referralNode,
@@ -166,13 +186,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     TextFieldTitle(title: 'refer_code'.tr),
 
                     CustomTextField(
-                      borderRadius: 10,
+                      borderRadius: 28,
                       hintText: 'refer_code'.tr,
                       inputType: TextInputType.text,
                       controller: referralCodeController,
                       focusNode: referralNode,
                       inputAction: TextInputAction.done,
-                      prefixIcon:Images.lock,
                       prefixHeight: 70,
                     ),
                   ],
@@ -183,7 +202,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
                   ButtonWidget(
                     buttonText: 'submit'.tr,
-                    radius: 10,
+                    radius: 28,
                     onPressed: () {
                       String fName = fNameController.text.trim();
                       String lName = lNameController.text.trim();
@@ -252,9 +271,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(height: Dimensions.paddingSizeDefault),
                 ],
               ),
-            ),
-          ));
+            )),
+        );
       }),
-    ));
+    )));
   }
 }

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
@@ -6,20 +7,18 @@ import 'package:ride_sharing_user_app/common_widgets/paginated_list_widget.dart'
 import 'package:ride_sharing_user_app/features/coupon/controllers/coupon_controller.dart';
 import 'package:ride_sharing_user_app/features/coupon/widget/offer_coupon_card_widget.dart';
 import 'package:ride_sharing_user_app/features/drawer/drawer.dart';
-import 'package:ride_sharing_user_app/features/my_offer/controller/offer_controller.dart';
-import 'package:ride_sharing_user_app/features/my_offer/screens/discount_screen.dart';
-import 'package:ride_sharing_user_app/features/my_offer/widgets/discount_cart_widget.dart';
 import 'package:ride_sharing_user_app/features/my_offer/widgets/no_coupon_widget.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
-import 'package:ride_sharing_user_app/util/styles.dart';
 
-import '../../home/screens/home_screen.dart';
 import '../../set_destination/screens/set_destination_screen.dart';
 
 class MyOfferScreen extends StatefulWidget {
-  bool isCoupon;
-  bool fromDashboard;
-  MyOfferScreen({super.key, this.isCoupon = false, this.fromDashboard = false});
+  final bool fromDashboard;
+
+  const MyOfferScreen({
+    super.key,
+    this.fromDashboard = false,
+  });
 
   @override
   State<MyOfferScreen> createState() => _MyOfferScreenState();
@@ -30,13 +29,17 @@ class _MyOfferScreenState extends State<MyOfferScreen> {
 
   @override
   void initState() {
-    if(Get.find<OfferController>().bestOfferModel == null){
-      Get.find<OfferController>().getOfferList(1);
-    }
-    if(Get.find<CouponController>().couponModel == null){
-      Get.find<CouponController>().getCouponList(1,isUpdate: false);
-    }
     super.initState();
+
+    if (Get.find<CouponController>().couponModel == null) {
+      Get.find<CouponController>().getCouponList(1, isUpdate: false);
+    }
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -45,244 +48,89 @@ class _MyOfferScreenState extends State<MyOfferScreen> {
       top: false,
       child: PopScope(
         canPop: false,
-        onPopInvokedWithResult: (res,val){
+        onPopInvokedWithResult: (res, val) {
           _onPopScopePress(res);
         },
         child: Scaffold(
           drawer: AppDrawer(),
-            body: BodyWidget(
-          appBar: AppBarWidget(
-            title: 'my_offer'.tr, showBackButton: false,
-
-          ),
-          body: Stack(children: [
-            Column(children: [
-              const SizedBox(height: Dimensions.paddingSizeDefault),
-
-          Container(
-            width: 300,
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Theme.of(context).primaryColor.withValues(alpha: .25),
-              ),
-              borderRadius: const BorderRadius.all(
-                Radius.circular(5),
-              ),
+          body: BodyWidget(
+            appBar: AppBarWidget(
+              title: 'coupons'.tr,
+              showBackButton: false,
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                InkWell(
-                  onTap: () {
-                    widget.isCoupon = false;
-                    setState(() {});
-                  },
-                  child: Container(
-                    width: 157,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: widget.isCoupon ? null : Theme.of(context).primaryColor,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: Dimensions.paddingSizeExtraSmall,
-                      horizontal: Dimensions.paddingSizeSmall,
-                    ),
-                    child: Text(
-                      'discounts'.tr,
-                      textAlign: TextAlign.center,
-                      style: textRegular.copyWith(
-                        color: widget.isCoupon
-                            ? Theme.of(context)
-                            .textTheme
-                            .bodyMedium!
-                            .color
-                            ?.withValues(alpha: 0.65)
-                            : Theme.of(context).colorScheme.errorContainer,
+            body: GetBuilder<CouponController>(
+              builder: (couponController) {
+                final couponData = couponController.couponModel?.data;
+
+                if (couponController.couponModel == null) {
+                  return const Center(
+                    child: CircularProgressIndicator(),
+                  );
+                }
+
+                if (couponData == null || couponData.isEmpty) {
+                  return NoCouponWidget(
+                    title: 'no_coupon_available'.tr,
+                    description: 'sorry_there_is_no_coupon'.tr,
+                  );
+                }
+
+                return SingleChildScrollView(
+                  controller: scrollController,
+                  child: PaginatedListWidget(
+                    scrollController: scrollController,
+                    onPaginate: (int? offset) async {
+                      if (offset != null) {
+                        await couponController.getCouponList(offset);
+                      }
+                    },
+                    totalSize: couponController.couponModel?.totalSize,
+                    offset: int.tryParse(
+                      couponController.couponModel!.offset.toString(),
+                    ) ??
+                        1,
+                    itemView: ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      padding: const EdgeInsets.only(
+                        top: Dimensions.paddingSizeDefault,
+                        bottom: Dimensions.paddingSizeDefault,
                       ),
-                    ),
-                  ),
-                ),
-                InkWell(
-                  onTap: () {
-                    widget.isCoupon = true;
-                    setState(() {});
-                  },
-                  child: Container(
-                    width: 140,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: widget.isCoupon ? Theme.of(context).primaryColor : null,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: Dimensions.paddingSizeExtraSmall,
-                      horizontal: Dimensions.paddingSizeSmall,
-                    ),
-                    child: Text(
-                      'coupons'.tr,
-                      textAlign: TextAlign.center,
-                      style: textRegular.copyWith(
-                        color: !widget.isCoupon
-                            ? Theme.of(context)
-                            .textTheme
-                            .bodyMedium!
-                            .color
-                            ?.withValues(alpha: 0.65)
-                            : Theme.of(context).colorScheme.errorContainer,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-              Expanded(child: SingleChildScrollView(controller: scrollController,
-                child: Column(children: [
-                  !widget.isCoupon ?
-                  GetBuilder<OfferController>(builder: (offerController){
-                    return (offerController.bestOfferModel!.data!= null && offerController.bestOfferModel!.data!.isNotEmpty) ?
-                    PaginatedListWidget(
-                      scrollController: scrollController,
-                      onPaginate: (int? offset) async {
-                        await offerController.getOfferList(offset!);
+                      itemCount: couponData.length,
+                      itemBuilder: (context, index) {
+                        return OfferCouponCardWidget(
+                          fromCouponScree: true,
+                          coupon: couponData[index],
+                          index: index,
+                        );
                       },
-                      totalSize: offerController.bestOfferModel?.totalSize,
-                      offset: int.parse(offerController.bestOfferModel!.offset.toString()),
-                      itemView: ListView.separated(
-                        shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-                        itemCount: offerController.bestOfferModel!.data!.length,
-                        itemBuilder: (context, index){
-                          return InkWell(
-                            onTap: (){
-                              Get.to(()=>  DiscountScreen(offerModel: offerController.bestOfferModel!.data![index]));
-                            },
-
-                            child: DiscountCartWidget(offerModel: offerController.bestOfferModel!.data![index]),
-                          );
-                        },
-                        separatorBuilder: (context, index){
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSeven),
-                            child: Divider(color: Theme.of(context).hintColor.withValues(alpha:0.25)),
-                          );
-                        },
-                      ),
-                    ) :
-                    NoCouponWidget(
-                      title: 'no_discount_found'.tr,
-                      description: 'sorry_there_is_no_discount'.tr,
-                    );
-                  }) :
-
-                  GetBuilder<CouponController>(builder: (couponController){
-                    return
-                      (couponController.couponModel!.data != null &&
-                          couponController.couponModel!.data!.isNotEmpty) ?
-                      PaginatedListWidget(
-                        scrollController: scrollController,
-                        onPaginate: (int? offset) async {
-                          await couponController.getCouponList(offset!);
-                        },
-                        totalSize: couponController.couponModel?.totalSize,
-                        offset: int.parse(couponController.couponModel!.offset.toString()),
-                        itemView:  ListView.separated(shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-                          itemCount: couponController.couponModel!.data!.length,
-                          itemBuilder: (context, index){
-                            return OfferCouponCardWidget(
-                              fromCouponScree: true,
-                              coupon: couponController.couponModel!.data![index],
-                              index: index,
-                            );
-                          },
-                          separatorBuilder: (context, index){
-                            return const SizedBox(height: Dimensions.paddingSizeDefault);
-                          },
-                        ),
-                      ) :
-                      NoCouponWidget(
-                        title: 'no_coupon_available'.tr,
-                        description: 'sorry_there_is_no_coupon'.tr,
-                      );
-                  })
-                ]),
-              ))
-            ]),
-
-            !widget.isCoupon ?
-            Align(alignment: Alignment.topRight,
-              child: Padding(padding: EdgeInsets.only(top: Get.height * 0.02),
-                child: InkWell(
-                  onTap: ()=> Get.bottomSheet(
-                    SizedBox(width: Get.width,
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        const SizedBox(height: 30),
-
-                        Text('we_do_the_best_for_you'.tr,style: textSemiBold),
-
-                        Divider(color: Theme.of(context).hintColor.withValues(alpha:0.15)),
-
-                        Text(
-                          'if_you_have_multiple_eligible_discounts_we_will_automatically_apply_the_discount_that_will_save_you_the_most_to_your_next_trip'.tr,
-                          style: textRegular.copyWith(color: Theme.of(context).hintColor), textAlign: TextAlign.center,
-                        ),
-
-                        const SizedBox(height: 50)
-                      ]),
-                    ) ,
-                    backgroundColor: Theme.of(context).cardColor,
+                      separatorBuilder: (context, index) {
+                        return const SizedBox(
+                          height: Dimensions.paddingSizeDefault,
+                        );
+                      },
+                    ),
                   ),
-                  child: Icon(Icons.info,color: Theme.of(context).primaryColor),
-                ),
-              ),
-            ) :
-            const SizedBox()
-          ]),
-        )),
+                );
+              },
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  void _onPopScopePress(bool res){
-    if(widget.fromDashboard){
-      Get.back();
-    }else{
-      if(widget.isCoupon){
-        setState(() {
-          widget.isCoupon = false;
-        });
-      }else{
-        if(!res){
-          if(Navigator.canPop(context)){
-            Get.back();
-          }else{
-            Get.offAll(()=> const SetDestinationScreenn());
-          }
-        }
-      }
-    }
-  }
-
-  void _onBackPress(){
-    if(widget.fromDashboard){
-      Get.back();
-    }else{
-      if(widget.isCoupon){
-        setState(() {
-          widget.isCoupon = false;
-        });
-      }else{
-        if(Navigator.canPop(context)){
+  void _onPopScopePress(bool res) {
+    if (widget.fromDashboard) {
+      if (!res) Get.back();
+    } else {
+      if (!res) {
+        if (Navigator.canPop(context)) {
           Get.back();
-        }else{
-          Get.offAll(()=> const SetDestinationScreenn());
+        } else {
+          Get.offAll(() => const SetDestinationScreenn());
         }
       }
     }
-
   }
 }

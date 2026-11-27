@@ -39,7 +39,7 @@ class _RideExpendableBottomSheetState extends State<RideExpendableBottomSheet> {
       return Container(
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
-          color: Theme.of(context).primaryColor,
+          color: Theme.of(context).cardColor,
           borderRadius : const BorderRadius.only(
             topLeft: Radius.circular(Dimensions.paddingSizeDefault),
             topRight : Radius.circular(Dimensions.paddingSizeDefault),

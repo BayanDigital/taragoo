@@ -62,7 +62,7 @@ class _EditProfileAccountInfoState extends State<EditProfileAccountInfo> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             CustomTextField(
-              prefixIcon: Images.editProfileName,
+              prefixIcon:Icons.edit_outlined,
               borderRadius: 10,
               capitalization: TextCapitalization.words,
               showBorder: true,
@@ -71,7 +71,7 @@ class _EditProfileAccountInfoState extends State<EditProfileAccountInfo> {
             ),
            SizedBox(height: 10,),
             CustomTextField(
-              prefixIcon: Images.editProfileName,
+              prefixIcon:Icons.edit_outlined,
               borderRadius: 10,
               capitalization: TextCapitalization.words,
               showBorder: false,
@@ -82,7 +82,7 @@ class _EditProfileAccountInfoState extends State<EditProfileAccountInfo> {
 
             CustomTextField(
               isEnabled: false,
-              prefixIcon: Images.editProfilePhone,
+              prefixIcon: Icons.edit,
               borderRadius: 10,
               controller: phoneController,
               textColor: Theme.of(context).hintColor,
@@ -122,7 +122,7 @@ class _EditProfileAccountInfoState extends State<EditProfileAccountInfo> {
             TextFieldTitle(title: 'identification_number'.tr,textOpacity: 0.8),
 
             CustomTextField(
-              prefixIcon: Images.editProfileIdentity,
+              prefixIcon:Icons.edit_outlined,
               borderRadius: 10,
               controller:  idNumberController,
               showBorder: false,

@@ -17,6 +17,8 @@ import 'package:ride_sharing_user_app/theme/light_theme.dart';
 import 'package:ride_sharing_user_app/theme/theme_controller.dart';
 import 'package:ride_sharing_user_app/util/app_constants.dart';
 
+import 'helper/display_helper.dart';
+
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
@@ -53,20 +55,47 @@ class MyApp extends StatelessWidget {
         return GetMaterialApp(
           title: AppConstants.appName,
           debugShowCheckedModeBanner: false,
+
+          scaffoldMessengerKey: scaffoldMessengerKey,
+
           navigatorKey: Get.key,
+
           scrollBehavior: const MaterialScrollBehavior().copyWith(
-            dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch},),
+            dragDevices: {
+              PointerDeviceKind.mouse,
+              PointerDeviceKind.touch,
+            },
+          ),
+
           theme: themeController.darkTheme ? darkTheme : lightTheme,
+
           locale: localizeController.locale,
-          initialRoute: RouteHelper.getSplashRoute(notificationData: notificationData),
+
+          initialRoute: RouteHelper.getSplashRoute(
+            notificationData: notificationData,
+          ),
+
           getPages: RouteHelper.routes,
+
           translations: Messages(languages: languages),
-          fallbackLocale: Locale(AppConstants.languages[0].languageCode, AppConstants.languages[0].countryCode),
+
+          fallbackLocale: Locale(
+            AppConstants.languages[0].languageCode,
+            AppConstants.languages[0].countryCode,
+          ),
+
           defaultTransition: Transition.fadeIn,
+
           transitionDuration: const Duration(milliseconds: 500),
-            builder:(context,child){
-              return MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling), child: child!);
-            }
+
+          builder: (context, child) {
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.noScaling,
+              ),
+              child: child!,
+            );
+          },
         );
       });
     });

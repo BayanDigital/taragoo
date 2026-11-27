@@ -35,7 +35,20 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     return SafeArea(
       top: false,
       child: Scaffold(
-        body: BodyWidget(appBar: AppBarWidget(title: '',
+        body:  Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFFFFFFFF),
+                Color(0xFFFFFFFF),
+                Color(0xFFECE9FF),
+              ],
+            ),
+          ), child:BodyWidget(appBar: AppBarWidget(title: '',
           showBackButton: true, centerTitle: true,
 
         ),
@@ -52,7 +65,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       borderRadius: 10,
                       hintText: 'enter_new_password'.tr,
                       inputType: TextInputType.text,
-                      prefixIcon: Images.lock,
+                      prefixIcon: Icons.lock_outline_sharp,
                       isPassword: true,
                       controller: passwordController,
                       focusNode: passwordFocusNode,
@@ -64,7 +77,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       borderRadius: 10,
                       hintText: 'confirm_password'.tr,
                       inputType: TextInputType.text,
-                      prefixIcon: Images.lock,
+                      prefixIcon: Icons.lock_outline_sharp,
                       controller: confirmPasswordController,
                       focusNode: confirmPasswordFocusNode,
                       inputAction: TextInputAction.done,
@@ -109,6 +122,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
         ),
       ),
-    );
+    ));
   }
 }
