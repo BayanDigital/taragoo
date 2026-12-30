@@ -1,0 +1,53 @@
+name: iOS simulator smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sim:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Packages
+        run: flutter pub get
+      - name: Pods
+        working-directory: ios
+        run: pod install --repo-update
+      - name: Build for simulator
+        run: flutter build ios --simulator --debug
+      - name: Run on simulator and screenshot
+        run: |
+          set -x
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')
+          echo "device=$DEVICE"
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          APP="build/ios/iphonesimulator/Runner.app"
+          BUNDLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl launch "$DEVICE" "$BUNDLE" || true
+          sleep 40
+          mkdir -p out
+          xcrun simctl io "$DEVICE" screenshot out/screen-1.png
+          sleep 20
+          xcrun simctl io "$DEVICE" screenshot out/screen-2.png
+          xcrun simctl spawn "$DEVICE" log show --last 2m --predicate 'processImagePath CONTAINS "Runner"' > out/app.log 2>&1 || true
+      - name: Publish screenshots to a branch
+        if: always()
+        run: |
+          if [ -d out ]; then
+            git config user.name "github-actions"; git config user.email "actions@github.com"
+            git checkout -b ci-artifacts || git checkout ci-artifacts
+            cp -r out/* . || true
+            git add -A
+            git commit -m "CI screenshots $(date -u +%FT%TZ)" || true
+            git push origin ci-artifacts --force
+          fi
