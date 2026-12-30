@@ -3,7 +3,7 @@ import 'package:ride_sharing_user_app/localization/language_model.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'Taraago';
+  static const String appName = 'Taragoo';
 
   static const String baseUrl = 'https://tarago.sa';
   static const double appVersion = 2.4; /// Flutter SDK 3.29.2

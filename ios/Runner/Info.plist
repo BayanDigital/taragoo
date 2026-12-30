@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>DriveMond</string>
+	<string>Taragoo</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>DriveMond</string>
+	<string>Taragoo</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -33,26 +33,22 @@
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>NSCameraUsageDescription</key>
-    <string>This app need camera access for taking photo for user profile picture.</string>
-    <key>NSPrivacyAccessedAPITypes</key>
-    <string>This app need location permission for tracking driver start to destination trip.</string>
-    <key>NSLocationWhenInUseUsageDescription</key>
-    <string>This app needs access to location for pick location for creating a ride request, Then driver can pickup you.</string>
-    <key>NSLocationAlwaysUsageDescription</key>
-        <string>This app needs access to location for pick location for creating a ride request, Then driver can pickup you</string>
-    <key>NSPhotoLibraryUsageDescription</key>
-    <string>This app need photo gallery access for taking photo for user profile picture.</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>Need microphone access for uploading photos</string>
-    <key>NSSpeechRecognitionUsageDescription</key>
-    <string>Permission required to record audio for speech recognition</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>Permission required to record audio for speech recognition</string>
-    <key>UIBackgroundModes</key>
-    <array>
-        <string>fetch</string>
-        <string>remote-notification</string>
-    </array>
+	<string>Taragoo uses the camera so you can take a profile photo or attach a picture in the app.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Taragoo uses your location to show nearby cars, set your pickup point and follow your trip on the map.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>This app needs access to location for pick location for creating a ride request, Then driver can pickup you</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Taragoo uses your photo library so you can choose a profile photo or attach a picture in the app.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Taragoo uses the microphone so you can record a voice message in the in-app chat.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Taragoo uses speech recognition to turn your voice message into text.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
@@ -68,29 +64,28 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-		<key>CFBundleURLTypes</key>
-           <array>
-               <dict>
-                   <key>CFBundleURLName</key>
-                   <string>com.bayain.Taraago</string>
-                   <key>CFBundleURLSchemes</key>
-                   <array>
-                       <string>Taraago</string>
-                   </array>
-               </dict>
-           </array>
-
-    <key>CFBundleURLTypes</key>
-        	<array>
-        		<dict>
-        			<key>CFBundleTypeRole</key>
-        			<string>Editor</string>
-        			<key>CFBundleURLSchemes</key>
-        			<array>
-        				<string>com.googleusercontent.apps.390796750653-gotrkdml62ffp5qhj33d768gvbhat5pt</string>
-        			</array>
-        		</dict>
-        	</array>
-
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.bayain.Taraago</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>Taraago</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.390796750653-gotrkdml62ffp5qhj33d768gvbhat5pt</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Taragoo uses your location while you are on a trip so your driver can find you and so trips can be tracked accurately.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
